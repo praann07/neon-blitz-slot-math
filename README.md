@@ -1,39 +1,46 @@
-# Neon Blitz 3x3 — Slot Math Take-Home
+# Neon Blitz 3x3 Slot Math
 
-**Role:** Game Analyst Intern — Underpin Technology  
-**Author:** Praaan Som Praneeth, B.Tech CSE (AI), Amrita Vishwa Vidyapeetham  
-**Repo (private):** https://github.com/praann07/neon-blitz-slot-math  
-**Deadline:** 17 Dec 2026
-
-## Deliverable
-`Neon_Blitz_Slot_Math.xlsx` — a fully formula-driven Excel workbook (10 sheets) plus an exact-arithmetic Python ground-truth engine (`engine.py`) with 10 golden-checkpoint pytest tests (all pass).
-
-## Contents
-| Sheet | Purpose |
-|-------|---------|
-| Summary | Headline dashboard + RTP waterfall + traps/judgements |
-| Inputs | Blue editable inputs (bet, reel length, counts, payouts, wheel, bonus RTP) |
-| L1_BaseGame | Layer 1 closed-form: natural vs wild-assisted vs pure WWW, hit freq, RTP |
-| L2_Supercharge | Layer 2 wheel multiplier E[M]=2.6, extra RTP, total RTP |
-| L3_Tuned | Self-contained tuned model, BEL 4x→6x (yellow) → 95.40% total RTP |
-| Proof_216 | All 6×6×6 symbol triples cross-check vs closed form |
-| Volatility | Exact variance/SD per layer; Game A vs Game B judgement |
-| Q3_Bonus | Bonus trigger frequency vs award scaling (hold Bonus RTP constant) |
-| Written_Answers | Q1/Q2/Q3 written answers (2–3 sentences each, with numbers) |
-| Checks | Every assertion must read PASS/OK |
+Formula-driven Excel model of a 3-reel, 1-payline slot (Underpin Technology, Game Analyst Intern assignment): base game, Supercharge wild multiplier, and RTP tuning to 95-96%.
 
 ## Key results
-- Winning combos: **850 / 8000** → hit frequency **10.625%**
-- Layer 1 base RTP: **45.25%**; E[M] wheel = **2.6**
-- Layer 2 total game RTP: **85.49%** (below 95–96% target)
-- **Q1 tuned:** BEL payout 4x→6x (single cell, hierarchy preserved) → **95.40%** total RTP (0.40pp above 95%, 0.60pp below 96%)
-- **Q2:** Game B (rare 500x) is higher volatility than Game A (steady 2x); identical 96% RTP, different player fit
-- **Q3:** STAR trigger 1-in-1,000 spins; raise STAR stops 2,2,2→3,3,3 (~3.4x more often) and scale award ×8/27 to hold Bonus RTP constant
 
-## Verification
-- `pytest` golden checkpoints: 10/10 pass
-- Structural audit: no `#` error cells; zero hardcoded calc cells outside inputs; every calc cell a live formula
-- Blind subagent re-derivation: independent numbers match (tuned 95.40% inside band)
+| Item | Result |
+|---|---|
+| Layer 1 winning combinations | 850 of 8,000 |
+| Layer 1 line hit frequency | 10.625% |
+| Layer 1 base RTP | 45.25% |
+| Layer 2 expected multiplier E[M] | 2.6 |
+| Layer 2 RTP (base + Supercharge) | 85.49% (+40.24 pts) |
+| Layer 3 tuned RTP | 95.40% (BEL 3OAK pay 4x to 6x) |
 
-## How to open
-Open `Neon_Blitz_Slot_Math.xlsx` in Excel. All results are live formulas — change any blue input on `Inputs` and the whole workbook recalculates. (Headless `formulas` recalc has limited cross-sheet support; structural correctness confirmed.)
+## Where to look
+
+- Workbook: [submission/neon_blitz.xlsx](submission/neon_blitz.xlsx)
+- Written answers: [submission/Answers.pdf](submission/Answers.pdf) (same text as the `Answers` tab)
+- Assignment brief: [assignment/Game_Analyst_Assignment.pdf](assignment/Game_Analyst_Assignment.pdf)
+
+Workbook tabs (every result is a formula that points at `Inputs`):
+
+- `Inputs`: reel counts, 3OAK paytable, wheel weights (2x/60, 3x/30, 5x/10)
+- `Layer1`: combinations, probability (/8000) and RTP per symbol, plus totals
+- `Layer2`: E[M], natural vs wild-assisted split, new RTP and the extra RTP
+- `Layer3_Tuned`: copy of Layer 2 with the changed cell in yellow and an old-vs-new log
+- `Answers`: the three Layer 3 answers
+
+## Method
+
+- **Wild substitution:** for 7, BAR, BEL and CHR, combinations = (S+W) on each reel multiplied together, minus the 2 W-W-W combinations. W does not substitute for STAR.
+- **Pure W-W-W:** pays a flat 50x and never spins the wheel.
+- **Natural vs wild-assisted:** natural = S1 x S2 x S3 and pays 1x. Wild-assisted = total minus natural, and pays the paytable value x E[M], where E[M] = sum of (multiplier x weight) / total weight.
+- **Tuning:** one change only, BEL 3OAK pay 4x to 6x. It is a single input cell, leaves hit frequency unchanged and lands inside 95.00-96.00%.
+
+## Run it
+
+```
+pip install -r requirements.txt
+python src/build_neon_blitz.py && python src/build_answers_pdf.py
+```
+
+Check results with `python src/verify_xlsx.py` (prints every formula result and compares it to the expected values). `python -m pytest src` runs an independent brute-force check of the math.
+
+If LibreOffice is on the PATH the build uses it to recalculate the workbook. Otherwise `src/cache_values.py` stores computed values with the `formulas` package, and Excel recalculates on open.

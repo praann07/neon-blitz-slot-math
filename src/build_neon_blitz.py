@@ -16,7 +16,7 @@ import tempfile
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(HERE, "submission")
 OUT_FILE = os.path.join(OUT_DIR, "neon_blitz.xlsx")
 

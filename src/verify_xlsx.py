@@ -9,7 +9,7 @@ import sys
 
 import openpyxl
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XLSX = os.path.join(HERE, "submission", "neon_blitz.xlsx")
 
 vals = openpyxl.load_workbook(XLSX, data_only=True)
