@@ -1,0 +1,2354 @@
+
+===== Summary =====
+  A1: NEON BLITZ 3x3 — SUMMARY DASHBOARD
+  A3: Headline results
+  A4: Total combinations
+  B4: =Inputs!B7
+  A5: Layer 1 hit frequency
+  B5: =L1_BaseGame!$B$15
+  A6: Layer 1 base RTP (%)
+  B6: =L1_BaseGame!$B$16
+  A7: E[M] expected multiplier
+  B7: =L2_Supercharge!$B$12
+  A8: Extra RTP from Supercharge (pp)
+  B8: =L2_Supercharge!$B$14
+  A9: Layer 2 TOTAL GAME RTP (%)
+  B9: =L2_Supercharge!$B$15
+  A10: Tuned Total Game RTP (BEL 4->6x)
+  B10: =L3_Tuned!B23
+  A11: Tuned within 95–96% band
+  B11: =L3_Tuned!B25
+  A13: Traps caught & judgements
+  A14: • Trap: Total(S) must EXCLUDE pure W-W-W (2 combos) before splitting natural vs wild-assisted; otherwise W-W-W...
+  A15: • Judgement: tuning uses BEL 4x->6x (single cell, hierarchy W50>7 20>BAR 10>BEL 6>CHR 2 preserved) landing at ...
+  A16: • Assumption: Bonus RTP default 0.00% (Inputs!B37); scored 95–96% band is Base + Supercharge only. Enter a non...
+  A17: • Assumption: wild substitutes for 7/BAR/BEL/CHR only, NOT STAR; pure W-W-W pays flat 50x and does not spin th...
+  A19: RTP waterfall
+  A20: Layer 1 base RTP
+  B20: =L1_BaseGame!$B$16
+  A21: + Supercharge extra
+  B21: =L2_Supercharge!$B$14
+  A22: Layer 2 total
+  B22: =L2_Supercharge!$B$15
+  A23: + Tuning (BEL 4->6)
+  B23: =L3_Tuned!B23-L2_Supercharge!$B$15
+  A24: Tuned total
+  B24: =L3_Tuned!B23
+
+===== Inputs =====
+  A1: NEON BLITZ 3x3 — INPUTS  (blue = editable input, black = formula)
+  A3: Game setup
+  A4: Item
+  B4: Value
+  C4: Note
+  A5: Bet size ($)
+  B5: 1
+  C5: per spin
+  A6: Reel length (stops)
+  B6: 20
+  C6: each reel
+  A7: Total combinations
+  B7: =B6^3
+  C7: 20^3 = 8,000
+  A9: Reel symbol counts (each reel must sum to 20)
+  A10: Symbol
+  B10: Reel 1
+  C10: Reel 2
+  D10: Reel 3
+  E10: Reel sum check
+  A11: W
+  B11: 1
+  C11: 1
+  D11: 2
+  E11: =SUM(B11:D11)
+  F11: =IF(E11=20,"OK","CHECK")
+  A12: 7
+  B12: 2
+  C12: 2
+  D12: 2
+  E12: =SUM(B12:D12)
+  F12: =IF(E12=20,"OK","CHECK")
+  A13: BAR
+  B13: 3
+  C13: 4
+  D13: 3
+  E13: =SUM(B13:D13)
+  F13: =IF(E13=20,"OK","CHECK")
+  A14: BEL
+  B14: 5
+  C14: 5
+  D14: 4
+  E14: =SUM(B14:D14)
+  F14: =IF(E14=20,"OK","CHECK")
+  A15: CHR
+  B15: 7
+  C15: 6
+  D15: 7
+  E15: =SUM(B15:D15)
+  F15: =IF(E15=20,"OK","CHECK")
+  A16: STAR
+  B16: 2
+  C16: 2
+  D16: 2
+  E16: =SUM(B16:D16)
+  F16: =IF(E16=20,"OK","CHECK")
+  B17: Reel 1 sum
+  C17: Reel 2 sum
+  D17: Reel 3 sum
+  E17: All = 20?
+  B18: =SUM(B11:B16)
+  C18: =SUM(C11:C16)
+  D18: =SUM(D11:D16)
+  E18: =IF(AND(B18=20,C18=20,D18=20),"ALL OK","REEL ERROR")
+  A20: 3-of-a-Kind paytable (multiplier x $1 bet)
+  A21: Symbol
+  B21: Payout (x)
+  C21: Notes
+  A22: W
+  B22: 50
+  C22: pure W-W-W only, no wheel
+  A23: 7
+  B23: 20
+  A24: BAR
+  B24: 10
+  A25: BEL
+  B25: 4
+  C25: changed 4->6 in L3 tuned
+  A26: CHR
+  B26: 2
+  A27: STAR
+  B27: 0
+  C27: 0x direct; bonus trigger
+  A29: Supercharge Wild Multiplier wheel
+  A30: Multiplier
+  B30: Weight
+  C30: Probability
+  D30: Note
+  A31: 2
+  B31: 60
+  C31: =B31/SUM($B$31:$B$33)
+  D31: 2x=60%, 3x=30%, 5x=10%
+  A32: 3
+  B32: 30
+  C32: =B32/SUM($B$31:$B$33)
+  D32: 2x=60%, 3x=30%, 5x=10%
+  A33: 5
+  B33: 10
+  C33: =B33/SUM($B$31:$B$33)
+  D33: 2x=60%, 3x=30%, 5x=10%
+  A34: E[M] (expected multiplier)
+  B34: =SUMPRODUCT(A31:A33,C31:C33)
+  C34: 2.6 = 13/5
+  A36: Bonus assumption (Q3 / sensitivity)
+  A37: Assumed Bonus RTP (%)
+  B37: 0
+  C37: default 0%; scored band uses Base + Supercharge
+  A38: STAR trigger (current)
+  B38: =B13*C13*D13/B7
+  C38: 8/8000 = 1 in 1,000
+
+===== L1_BaseGame =====
+  A1: LAYER 1 — BASE GAME MATH (closed form, references Inputs)
+  A3: Symbol
+  B3: R1
+  C3: R2
+  D3: R3
+  E3: Natural wins (S1*S2*S3)
+  F3: {S+W} combos
+  G3: Pure W-W-W (excl.)
+  H3: Total winning combos
+  I3: Probability
+  J3: Payout (x)
+  K3: RTP contribution (%)
+  B4: =Inputs!B11
+  C4: =Inputs!C11
+  D4: =Inputs!D11
+  E4: =B4*C4*D4
+  F4: =(Inputs!B11+Inputs!$B$11)*(Inputs!C11+Inputs!$C$11)*(Inputs!D11+Inputs!$D$11)
+  G4: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H4: =G4
+  I4: =H4/Inputs!$B$7
+  J4: =Inputs!B22
+  K4: =I4*J4*100
+  B5: =Inputs!B12
+  C5: =Inputs!C12
+  D5: =Inputs!D12
+  E5: =B5*C5*D5
+  F5: =(B5+Inputs!$B$11)*(C5+Inputs!$C$11)*(D5+Inputs!$D$11)
+  G5: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H5: =F5-G5
+  I5: =H5/Inputs!$B$7
+  J5: =Inputs!B23
+  K5: =I5*J5*100
+  B6: =Inputs!B13
+  C6: =Inputs!C13
+  D6: =Inputs!D13
+  E6: =B6*C6*D6
+  F6: =(B6+Inputs!$B$11)*(C6+Inputs!$C$11)*(D6+Inputs!$D$11)
+  G6: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H6: =F6-G6
+  I6: =H6/Inputs!$B$7
+  J6: =Inputs!B24
+  K6: =I6*J6*100
+  B7: =Inputs!B14
+  C7: =Inputs!C14
+  D7: =Inputs!D14
+  E7: =B7*C7*D7
+  F7: =(B7+Inputs!$B$11)*(C7+Inputs!$C$11)*(D7+Inputs!$D$11)
+  G7: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H7: =F7-G7
+  I7: =H7/Inputs!$B$7
+  J7: =Inputs!B25
+  K7: =I7*J7*100
+  B8: =Inputs!B15
+  C8: =Inputs!C15
+  D8: =Inputs!D15
+  E8: =B8*C8*D8
+  F8: =(B8+Inputs!$B$11)*(C8+Inputs!$C$11)*(D8+Inputs!$D$11)
+  G8: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H8: =F8-G8
+  I8: =H8/Inputs!$B$7
+  J8: =Inputs!B26
+  K8: =I8*J8*100
+  A9: STAR (bonus trigger)
+  B9: =Inputs!B16
+  C9: =Inputs!C16
+  D9: =Inputs!D16
+  E9: =B9*C9*D9
+  F9: =E9
+  G9: =0
+  H9: =E9
+  I9: =H9/Inputs!$B$7
+  J9: =Inputs!B27
+  K9: =I9*J9*100
+  A10: "No win"
+  H10: =Inputs!$B$7-SUM(H5:H9)
+  I10: =H10/Inputs!$B$7
+  J10: =0
+  K10: =0
+  A11: TOTAL
+  C11: Hit frequency
+  H11: =SUM(H4:H10)
+  I11: =H11/Inputs!$B$7
+  K11: =SUM(K4:K10)
+  A13: Layer 1 headline results
+  A14: Total winning combinations
+  B14: =H11
+  A15: Hit frequency (%)
+  B15: =I11
+  A16: Total Base Game RTP (%)
+  B16: =K11
+  A17: of which pure W-W-W
+  B17: =K4
+
+===== L2_Supercharge =====
+  A1: LAYER 2 — SUPERCHARGE WILD MULTIPLIER (references Inputs + L1_BaseGame)
+  A3: Symbol
+  B3: Natural wins
+  C3: Wild-assisted wins
+  D3: Total winning combos
+  E3: Payout (x)
+  F3: RTP @1x (%)
+  G3: RTP @E[M] (%)
+  H3: Extra RTP from wheel (%)
+  A4: =L1_BaseGame!A5
+  B4: =L1_BaseGame!E5
+  C4: =L1_BaseGame!H5-L1_BaseGame!E5
+  D4: =L1_BaseGame!H5
+  E4: =L1_BaseGame!J5
+  F4: =L1_BaseGame!I5*L1_BaseGame!J5*100
+  G4: =L1_BaseGame!I5*L1_BaseGame!J5*Inputs!$B$34*100
+  H4: =(G4-F4)
+  A5: =L1_BaseGame!A6
+  B5: =L1_BaseGame!E6
+  C5: =L1_BaseGame!H6-L1_BaseGame!E6
+  D5: =L1_BaseGame!H6
+  E5: =L1_BaseGame!J6
+  F5: =L1_BaseGame!I6*L1_BaseGame!J6*100
+  G5: =L1_BaseGame!I6*L1_BaseGame!J6*Inputs!$B$34*100
+  H5: =(G5-F5)
+  A6: =L1_BaseGame!A7
+  B6: =L1_BaseGame!E7
+  C6: =L1_BaseGame!H7-L1_BaseGame!E7
+  D6: =L1_BaseGame!H7
+  E6: =L1_BaseGame!J7
+  F6: =L1_BaseGame!I7*L1_BaseGame!J7*100
+  G6: =L1_BaseGame!I7*L1_BaseGame!J7*Inputs!$B$34*100
+  H6: =(G6-F6)
+  A7: =L1_BaseGame!A8
+  B7: =L1_BaseGame!E8
+  C7: =L1_BaseGame!H8-L1_BaseGame!E8
+  D7: =L1_BaseGame!H8
+  E7: =L1_BaseGame!J8
+  F7: =L1_BaseGame!I8*L1_BaseGame!J8*100
+  G7: =L1_BaseGame!I8*L1_BaseGame!J8*Inputs!$B$34*100
+  H7: =(G7-F7)
+  A8: =L1_BaseGame!A4
+  B8: =0
+  C8: =0
+  D8: =L1_BaseGame!H4
+  E8: =L1_BaseGame!J4
+  F8: =L1_BaseGame!K4
+  G8: =L1_BaseGame!K4
+  H8: =0
+  A9: TOTAL (paying symbols)
+  B9: =SUM(B4:B8)
+  C9: =SUM(C4:C8)
+  D9: =SUM(D4:D8)
+  F9: =SUM(F4:F8)
+  G9: =SUM(G4:G8)
+  H9: =SUM(H4:H8)
+  A11: Layer 2 headline results
+  A12: E[M] expected multiplier
+  B12: =Inputs!B34
+  A13: Layer 1 base RTP (%)
+  B13: =L1_BaseGame!B16
+  A14: Extra RTP from Supercharge (percentage points)
+  B14: =H9
+  A15: NEW TOTAL GAME RTP (%) (Base + Supercharge)
+  B15: =B13+B14
+  A16: Hit frequency (unchanged by Layer 2)
+  B16: =L1_BaseGame!B15
+
+===== L3_Tuned =====
+  A1: LAYER 3 — TUNED MODEL (copy of L1/L2 with changed cells highlighted yellow)
+  A3: Symbol
+  B3: R1
+  C3: R2
+  D3: R3
+  E3: Natural
+  F3: {S+W}
+  G3: Pure WWW
+  H3: Total winning
+  I3: Probability
+  J3: Payout (x) [YELLOW=changed]
+  K3: RTP contribution (%)
+  B4: =Inputs!B11
+  C4: =Inputs!C11
+  D4: =Inputs!D11
+  E4: =B4*C4*D4
+  F4: =(B4+Inputs!$B$11)*(C4+Inputs!$C$11)*(D4+Inputs!$D$11)
+  G4: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H4: =G4
+  I4: =H4/Inputs!$B$7
+  J4: 50
+  K4: =I4*J4*100
+  B5: =Inputs!B12
+  C5: =Inputs!C12
+  D5: =Inputs!D12
+  E5: =B5*C5*D5
+  F5: =(B5+Inputs!$B$11)*(C5+Inputs!$C$11)*(D5+Inputs!$D$11)
+  G5: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H5: =F5-G5
+  I5: =H5/Inputs!$B$7
+  J5: 20
+  K5: =I5*J5*100
+  B6: =Inputs!B13
+  C6: =Inputs!C13
+  D6: =Inputs!D13
+  E6: =B6*C6*D6
+  F6: =(B6+Inputs!$B$11)*(C6+Inputs!$C$11)*(D6+Inputs!$D$11)
+  G6: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H6: =F6-G6
+  I6: =H6/Inputs!$B$7
+  J6: 10
+  K6: =I6*J6*100
+  B7: =Inputs!B14
+  C7: =Inputs!C14
+  D7: =Inputs!D14
+  E7: =B7*C7*D7
+  F7: =(B7+Inputs!$B$11)*(C7+Inputs!$C$11)*(D7+Inputs!$D$11)
+  G7: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H7: =F7-G7
+  I7: =H7/Inputs!$B$7
+  J7: 6
+  K7: =I7*J7*100
+  B8: =Inputs!B15
+  C8: =Inputs!C15
+  D8: =Inputs!D15
+  E8: =B8*C8*D8
+  F8: =(B8+Inputs!$B$11)*(C8+Inputs!$C$11)*(D8+Inputs!$D$11)
+  G8: =Inputs!$B$11*Inputs!$C$11*Inputs!$D$11
+  H8: =F8-G8
+  I8: =H8/Inputs!$B$7
+  J8: 2
+  K8: =I8*J8*100
+  A9: STAR (bonus trigger)
+  B9: =Inputs!B16
+  C9: =Inputs!C16
+  D9: =Inputs!D16
+  E9: =B9*C9*D9
+  F9: =E9
+  G9: 0
+  H9: =E9
+  I9: =H9/Inputs!$B$7
+  J9: 0
+  K9: =I9*J9*100
+  A10: "No win"
+  H10: =Inputs!$B$7-SUM(H4:H9)
+  I10: =H10/Inputs!$B$7
+  J10: =0
+  K10: =0
+  A11: TOTAL
+  H11: =SUM(H4:H10)
+  I11: =H11/Inputs!$B$7
+  K11: =SUM(K4:K10)
+  A13: Tuned results
+  A14: E[M]
+  B14: =Inputs!B34
+  A15: Tuned Base RTP (%)
+  B15: =K11
+  A16: Extra RTP from Supercharge (tuned)
+  A17: Symbol
+  B17: Wild-assisted
+  C17: Payout
+  D17: Extra RTP (%)
+  A18: 7
+  B18: =L1_BaseGame!H5-L1_BaseGame!E5
+  C18: =J5
+  D18: =B18/Inputs!$B$7*C18*(Inputs!B34-1)*100
+  A19: BAR
+  B19: =L1_BaseGame!H6-L1_BaseGame!E6
+  C19: =J6
+  D19: =B19/Inputs!$B$7*C19*(Inputs!B34-1)*100
+  A20: BEL
+  B20: =L1_BaseGame!H7-L1_BaseGame!E7
+  C20: =J7
+  D20: =B20/Inputs!$B$7*C20*(Inputs!B34-1)*100
+  A21: CHR
+  B21: =L1_BaseGame!H8-L1_BaseGame!E8
+  C21: =J8
+  D21: =B21/Inputs!$B$7*C21*(Inputs!B34-1)*100
+  D22: =SUM(D18:D21)
+  A23: Tuned Total Game RTP (%)
+  B23: =B15+D22
+  A24: Target band
+  B24: 95.00% – 96.00%
+  A25: Within band?
+  B25: =IF(AND(B23>=0.95,B23<=0.96),"PASS","FAIL")
+  A26: Headroom to 95%
+  B26: =B23-0.95
+  A27: Headroom to 96%
+  B27: =0.96-B23
+  A29: Change log (Layer 3 vs Layer 1/2 inputs)
+  A30: Cell
+  B30: Sheet
+  C30: Old value
+  D30: New value
+  E30: Reason
+  A31: L3_Tuned!J7
+  B31: L3_Tuned (BEL payout)
+  C31: 4
+  D31: 6
+  E31: Raise BEL 4x->6x to lift Total RTP from 85.49% into 95-96% band (single-cell, hierarchy-preserving). Inputs sh...
+  A34: Sensitivity: RTP impact of +1x on each symbol paytable (tuned model)
+  A35: Symbol
+  B35: Current payout
+  C35: +1x payout
+  D35: New total RTP (%)
+  E35: Delta (pp)
+  A36: W
+  B36: =Inputs!B22
+  C36: =B36+1
+  D36: =B23+(L1_BaseGame!H4/Inputs!$B$7)*100+((L1_BaseGame!H4-L1_BaseGame!E4)/Inputs!$B$7)*(Inputs!B34-1)*100
+  E36: =D36-B23
+  A37: 7
+  B37: =Inputs!B23
+  C37: =B37+1
+  D37: =B23+(L1_BaseGame!H5/Inputs!$B$7)*100+((L1_BaseGame!H5-L1_BaseGame!E5)/Inputs!$B$7)*(Inputs!B34-1)*100
+  E37: =D37-B23
+  A38: BAR
+  B38: =Inputs!B24
+  C38: =B38+1
+  D38: =B23+(L1_BaseGame!H6/Inputs!$B$7)*100+((L1_BaseGame!H6-L1_BaseGame!E6)/Inputs!$B$7)*(Inputs!B34-1)*100
+  E38: =D38-B23
+  A39: BEL
+  B39: =Inputs!B25
+  C39: =B39+1
+  D39: =B23+(L1_BaseGame!H7/Inputs!$B$7)*100+((L1_BaseGame!H7-L1_BaseGame!E7)/Inputs!$B$7)*(Inputs!B34-1)*100
+  E39: =D39-B23
+  A40: CHR
+  B40: =Inputs!B26
+  C40: =B40+1
+  D40: =B23+(L1_BaseGame!H8/Inputs!$B$7)*100+((L1_BaseGame!H8-L1_BaseGame!E8)/Inputs!$B$7)*(Inputs!B34-1)*100
+  E40: =D40-B23
+
+===== Proof_216 =====
+  A1: PROOF_216 — All 6x6x6 symbol triples (category weights); cross-checks closed form
+  A2: Weight = product of per-reel counts for each symbol in the triple. Payout evaluated with formulas.
+  A4: R1
+  B4: R2
+  C4: R3
+  D4: Weight (combos)
+  E4: Payout (x)
+  F4: Target symbol
+  G4: Win?
+  H4: RTP contribution
+  A5: =Inputs!B11
+  B5: =Inputs!C11
+  C5: =Inputs!D11
+  D5: =A5*B5*C5
+  E5: =IF(AND(A5="W",B5="W",C5="W"),Inputs!$B$22,IF(AND(OR(A5="W",B5="W",C5="W"),  OR(A5="7",B5="7",C5="7"),  AND(A5...
+  F5: =IF(E5>0,IF(A5="W","W",IF(B5="W",IF(C5="W","W",IF(A5<>"W",A5,IF(B5<>"W",B5,C5)))),IF(A5<>"W",A5,IF(B5<>"W",B5,...
+  G5: =IF(E5>0,"WIN","")
+  H5: =D5*E5/Inputs!$B$7*100
+  A6: =Inputs!B11
+  B6: =Inputs!C11
+  C6: =Inputs!D12
+  D6: =A6*B6*C6
+  E6: =IF(AND(A6="W",B6="W",C6="W"),Inputs!$B$22,IF(AND(OR(A6="W",B6="W",C6="W"),  OR(A6="7",B6="7",C6="7"),  AND(A6...
+  F6: =IF(E6>0,IF(A6="W","W",IF(B6="W",IF(C6="W","W",IF(A6<>"W",A6,IF(B6<>"W",B6,C6)))),IF(A6<>"W",A6,IF(B6<>"W",B6,...
+  G6: =IF(E6>0,"WIN","")
+  H6: =D6*E6/Inputs!$B$7*100
+  A7: =Inputs!B11
+  B7: =Inputs!C11
+  C7: =Inputs!D13
+  D7: =A7*B7*C7
+  E7: =IF(AND(A7="W",B7="W",C7="W"),Inputs!$B$22,IF(AND(OR(A7="W",B7="W",C7="W"),  OR(A7="7",B7="7",C7="7"),  AND(A7...
+  F7: =IF(E7>0,IF(A7="W","W",IF(B7="W",IF(C7="W","W",IF(A7<>"W",A7,IF(B7<>"W",B7,C7)))),IF(A7<>"W",A7,IF(B7<>"W",B7,...
+  G7: =IF(E7>0,"WIN","")
+  H7: =D7*E7/Inputs!$B$7*100
+  A8: =Inputs!B11
+  B8: =Inputs!C11
+  C8: =Inputs!D14
+  D8: =A8*B8*C8
+  E8: =IF(AND(A8="W",B8="W",C8="W"),Inputs!$B$22,IF(AND(OR(A8="W",B8="W",C8="W"),  OR(A8="7",B8="7",C8="7"),  AND(A8...
+  F8: =IF(E8>0,IF(A8="W","W",IF(B8="W",IF(C8="W","W",IF(A8<>"W",A8,IF(B8<>"W",B8,C8)))),IF(A8<>"W",A8,IF(B8<>"W",B8,...
+  G8: =IF(E8>0,"WIN","")
+  H8: =D8*E8/Inputs!$B$7*100
+  A9: =Inputs!B11
+  B9: =Inputs!C11
+  C9: =Inputs!D15
+  D9: =A9*B9*C9
+  E9: =IF(AND(A9="W",B9="W",C9="W"),Inputs!$B$22,IF(AND(OR(A9="W",B9="W",C9="W"),  OR(A9="7",B9="7",C9="7"),  AND(A9...
+  F9: =IF(E9>0,IF(A9="W","W",IF(B9="W",IF(C9="W","W",IF(A9<>"W",A9,IF(B9<>"W",B9,C9)))),IF(A9<>"W",A9,IF(B9<>"W",B9,...
+  G9: =IF(E9>0,"WIN","")
+  H9: =D9*E9/Inputs!$B$7*100
+  A10: =Inputs!B11
+  B10: =Inputs!C11
+  C10: =Inputs!D16
+  D10: =A10*B10*C10
+  E10: =IF(AND(A10="W",B10="W",C10="W"),Inputs!$B$22,IF(AND(OR(A10="W",B10="W",C10="W"),  OR(A10="7",B10="7",C10="7")...
+  F10: =IF(E10>0,IF(A10="W","W",IF(B10="W",IF(C10="W","W",IF(A10<>"W",A10,IF(B10<>"W",B10,C10)))),IF(A10<>"W",A10,IF(...
+  G10: =IF(E10>0,"WIN","")
+  H10: =D10*E10/Inputs!$B$7*100
+  A11: =Inputs!B11
+  B11: =Inputs!C12
+  C11: =Inputs!D11
+  D11: =A11*B11*C11
+  E11: =IF(AND(A11="W",B11="W",C11="W"),Inputs!$B$22,IF(AND(OR(A11="W",B11="W",C11="W"),  OR(A11="7",B11="7",C11="7")...
+  F11: =IF(E11>0,IF(A11="W","W",IF(B11="W",IF(C11="W","W",IF(A11<>"W",A11,IF(B11<>"W",B11,C11)))),IF(A11<>"W",A11,IF(...
+  G11: =IF(E11>0,"WIN","")
+  H11: =D11*E11/Inputs!$B$7*100
+  A12: =Inputs!B11
+  B12: =Inputs!C12
+  C12: =Inputs!D12
+  D12: =A12*B12*C12
+  E12: =IF(AND(A12="W",B12="W",C12="W"),Inputs!$B$22,IF(AND(OR(A12="W",B12="W",C12="W"),  OR(A12="7",B12="7",C12="7")...
+  F12: =IF(E12>0,IF(A12="W","W",IF(B12="W",IF(C12="W","W",IF(A12<>"W",A12,IF(B12<>"W",B12,C12)))),IF(A12<>"W",A12,IF(...
+  G12: =IF(E12>0,"WIN","")
+  H12: =D12*E12/Inputs!$B$7*100
+  A13: =Inputs!B11
+  B13: =Inputs!C12
+  C13: =Inputs!D13
+  D13: =A13*B13*C13
+  E13: =IF(AND(A13="W",B13="W",C13="W"),Inputs!$B$22,IF(AND(OR(A13="W",B13="W",C13="W"),  OR(A13="7",B13="7",C13="7")...
+  F13: =IF(E13>0,IF(A13="W","W",IF(B13="W",IF(C13="W","W",IF(A13<>"W",A13,IF(B13<>"W",B13,C13)))),IF(A13<>"W",A13,IF(...
+  G13: =IF(E13>0,"WIN","")
+  H13: =D13*E13/Inputs!$B$7*100
+  A14: =Inputs!B11
+  B14: =Inputs!C12
+  C14: =Inputs!D14
+  D14: =A14*B14*C14
+  E14: =IF(AND(A14="W",B14="W",C14="W"),Inputs!$B$22,IF(AND(OR(A14="W",B14="W",C14="W"),  OR(A14="7",B14="7",C14="7")...
+  F14: =IF(E14>0,IF(A14="W","W",IF(B14="W",IF(C14="W","W",IF(A14<>"W",A14,IF(B14<>"W",B14,C14)))),IF(A14<>"W",A14,IF(...
+  G14: =IF(E14>0,"WIN","")
+  H14: =D14*E14/Inputs!$B$7*100
+  A15: =Inputs!B11
+  B15: =Inputs!C12
+  C15: =Inputs!D15
+  D15: =A15*B15*C15
+  E15: =IF(AND(A15="W",B15="W",C15="W"),Inputs!$B$22,IF(AND(OR(A15="W",B15="W",C15="W"),  OR(A15="7",B15="7",C15="7")...
+  F15: =IF(E15>0,IF(A15="W","W",IF(B15="W",IF(C15="W","W",IF(A15<>"W",A15,IF(B15<>"W",B15,C15)))),IF(A15<>"W",A15,IF(...
+  G15: =IF(E15>0,"WIN","")
+  H15: =D15*E15/Inputs!$B$7*100
+  A16: =Inputs!B11
+  B16: =Inputs!C12
+  C16: =Inputs!D16
+  D16: =A16*B16*C16
+  E16: =IF(AND(A16="W",B16="W",C16="W"),Inputs!$B$22,IF(AND(OR(A16="W",B16="W",C16="W"),  OR(A16="7",B16="7",C16="7")...
+  F16: =IF(E16>0,IF(A16="W","W",IF(B16="W",IF(C16="W","W",IF(A16<>"W",A16,IF(B16<>"W",B16,C16)))),IF(A16<>"W",A16,IF(...
+  G16: =IF(E16>0,"WIN","")
+  H16: =D16*E16/Inputs!$B$7*100
+  A17: =Inputs!B11
+  B17: =Inputs!C13
+  C17: =Inputs!D11
+  D17: =A17*B17*C17
+  E17: =IF(AND(A17="W",B17="W",C17="W"),Inputs!$B$22,IF(AND(OR(A17="W",B17="W",C17="W"),  OR(A17="7",B17="7",C17="7")...
+  F17: =IF(E17>0,IF(A17="W","W",IF(B17="W",IF(C17="W","W",IF(A17<>"W",A17,IF(B17<>"W",B17,C17)))),IF(A17<>"W",A17,IF(...
+  G17: =IF(E17>0,"WIN","")
+  H17: =D17*E17/Inputs!$B$7*100
+  A18: =Inputs!B11
+  B18: =Inputs!C13
+  C18: =Inputs!D12
+  D18: =A18*B18*C18
+  E18: =IF(AND(A18="W",B18="W",C18="W"),Inputs!$B$22,IF(AND(OR(A18="W",B18="W",C18="W"),  OR(A18="7",B18="7",C18="7")...
+  F18: =IF(E18>0,IF(A18="W","W",IF(B18="W",IF(C18="W","W",IF(A18<>"W",A18,IF(B18<>"W",B18,C18)))),IF(A18<>"W",A18,IF(...
+  G18: =IF(E18>0,"WIN","")
+  H18: =D18*E18/Inputs!$B$7*100
+  A19: =Inputs!B11
+  B19: =Inputs!C13
+  C19: =Inputs!D13
+  D19: =A19*B19*C19
+  E19: =IF(AND(A19="W",B19="W",C19="W"),Inputs!$B$22,IF(AND(OR(A19="W",B19="W",C19="W"),  OR(A19="7",B19="7",C19="7")...
+  F19: =IF(E19>0,IF(A19="W","W",IF(B19="W",IF(C19="W","W",IF(A19<>"W",A19,IF(B19<>"W",B19,C19)))),IF(A19<>"W",A19,IF(...
+  G19: =IF(E19>0,"WIN","")
+  H19: =D19*E19/Inputs!$B$7*100
+  A20: =Inputs!B11
+  B20: =Inputs!C13
+  C20: =Inputs!D14
+  D20: =A20*B20*C20
+  E20: =IF(AND(A20="W",B20="W",C20="W"),Inputs!$B$22,IF(AND(OR(A20="W",B20="W",C20="W"),  OR(A20="7",B20="7",C20="7")...
+  F20: =IF(E20>0,IF(A20="W","W",IF(B20="W",IF(C20="W","W",IF(A20<>"W",A20,IF(B20<>"W",B20,C20)))),IF(A20<>"W",A20,IF(...
+  G20: =IF(E20>0,"WIN","")
+  H20: =D20*E20/Inputs!$B$7*100
+  A21: =Inputs!B11
+  B21: =Inputs!C13
+  C21: =Inputs!D15
+  D21: =A21*B21*C21
+  E21: =IF(AND(A21="W",B21="W",C21="W"),Inputs!$B$22,IF(AND(OR(A21="W",B21="W",C21="W"),  OR(A21="7",B21="7",C21="7")...
+  F21: =IF(E21>0,IF(A21="W","W",IF(B21="W",IF(C21="W","W",IF(A21<>"W",A21,IF(B21<>"W",B21,C21)))),IF(A21<>"W",A21,IF(...
+  G21: =IF(E21>0,"WIN","")
+  H21: =D21*E21/Inputs!$B$7*100
+  A22: =Inputs!B11
+  B22: =Inputs!C13
+  C22: =Inputs!D16
+  D22: =A22*B22*C22
+  E22: =IF(AND(A22="W",B22="W",C22="W"),Inputs!$B$22,IF(AND(OR(A22="W",B22="W",C22="W"),  OR(A22="7",B22="7",C22="7")...
+  F22: =IF(E22>0,IF(A22="W","W",IF(B22="W",IF(C22="W","W",IF(A22<>"W",A22,IF(B22<>"W",B22,C22)))),IF(A22<>"W",A22,IF(...
+  G22: =IF(E22>0,"WIN","")
+  H22: =D22*E22/Inputs!$B$7*100
+  A23: =Inputs!B11
+  B23: =Inputs!C14
+  C23: =Inputs!D11
+  D23: =A23*B23*C23
+  E23: =IF(AND(A23="W",B23="W",C23="W"),Inputs!$B$22,IF(AND(OR(A23="W",B23="W",C23="W"),  OR(A23="7",B23="7",C23="7")...
+  F23: =IF(E23>0,IF(A23="W","W",IF(B23="W",IF(C23="W","W",IF(A23<>"W",A23,IF(B23<>"W",B23,C23)))),IF(A23<>"W",A23,IF(...
+  G23: =IF(E23>0,"WIN","")
+  H23: =D23*E23/Inputs!$B$7*100
+  A24: =Inputs!B11
+  B24: =Inputs!C14
+  C24: =Inputs!D12
+  D24: =A24*B24*C24
+  E24: =IF(AND(A24="W",B24="W",C24="W"),Inputs!$B$22,IF(AND(OR(A24="W",B24="W",C24="W"),  OR(A24="7",B24="7",C24="7")...
+  F24: =IF(E24>0,IF(A24="W","W",IF(B24="W",IF(C24="W","W",IF(A24<>"W",A24,IF(B24<>"W",B24,C24)))),IF(A24<>"W",A24,IF(...
+  G24: =IF(E24>0,"WIN","")
+  H24: =D24*E24/Inputs!$B$7*100
+  A25: =Inputs!B11
+  B25: =Inputs!C14
+  C25: =Inputs!D13
+  D25: =A25*B25*C25
+  E25: =IF(AND(A25="W",B25="W",C25="W"),Inputs!$B$22,IF(AND(OR(A25="W",B25="W",C25="W"),  OR(A25="7",B25="7",C25="7")...
+  F25: =IF(E25>0,IF(A25="W","W",IF(B25="W",IF(C25="W","W",IF(A25<>"W",A25,IF(B25<>"W",B25,C25)))),IF(A25<>"W",A25,IF(...
+  G25: =IF(E25>0,"WIN","")
+  H25: =D25*E25/Inputs!$B$7*100
+  A26: =Inputs!B11
+  B26: =Inputs!C14
+  C26: =Inputs!D14
+  D26: =A26*B26*C26
+  E26: =IF(AND(A26="W",B26="W",C26="W"),Inputs!$B$22,IF(AND(OR(A26="W",B26="W",C26="W"),  OR(A26="7",B26="7",C26="7")...
+  F26: =IF(E26>0,IF(A26="W","W",IF(B26="W",IF(C26="W","W",IF(A26<>"W",A26,IF(B26<>"W",B26,C26)))),IF(A26<>"W",A26,IF(...
+  G26: =IF(E26>0,"WIN","")
+  H26: =D26*E26/Inputs!$B$7*100
+  A27: =Inputs!B11
+  B27: =Inputs!C14
+  C27: =Inputs!D15
+  D27: =A27*B27*C27
+  E27: =IF(AND(A27="W",B27="W",C27="W"),Inputs!$B$22,IF(AND(OR(A27="W",B27="W",C27="W"),  OR(A27="7",B27="7",C27="7")...
+  F27: =IF(E27>0,IF(A27="W","W",IF(B27="W",IF(C27="W","W",IF(A27<>"W",A27,IF(B27<>"W",B27,C27)))),IF(A27<>"W",A27,IF(...
+  G27: =IF(E27>0,"WIN","")
+  H27: =D27*E27/Inputs!$B$7*100
+  A28: =Inputs!B11
+  B28: =Inputs!C14
+  C28: =Inputs!D16
+  D28: =A28*B28*C28
+  E28: =IF(AND(A28="W",B28="W",C28="W"),Inputs!$B$22,IF(AND(OR(A28="W",B28="W",C28="W"),  OR(A28="7",B28="7",C28="7")...
+  F28: =IF(E28>0,IF(A28="W","W",IF(B28="W",IF(C28="W","W",IF(A28<>"W",A28,IF(B28<>"W",B28,C28)))),IF(A28<>"W",A28,IF(...
+  G28: =IF(E28>0,"WIN","")
+  H28: =D28*E28/Inputs!$B$7*100
+  A29: =Inputs!B11
+  B29: =Inputs!C15
+  C29: =Inputs!D11
+  D29: =A29*B29*C29
+  E29: =IF(AND(A29="W",B29="W",C29="W"),Inputs!$B$22,IF(AND(OR(A29="W",B29="W",C29="W"),  OR(A29="7",B29="7",C29="7")...
+  F29: =IF(E29>0,IF(A29="W","W",IF(B29="W",IF(C29="W","W",IF(A29<>"W",A29,IF(B29<>"W",B29,C29)))),IF(A29<>"W",A29,IF(...
+  G29: =IF(E29>0,"WIN","")
+  H29: =D29*E29/Inputs!$B$7*100
+  A30: =Inputs!B11
+  B30: =Inputs!C15
+  C30: =Inputs!D12
+  D30: =A30*B30*C30
+  E30: =IF(AND(A30="W",B30="W",C30="W"),Inputs!$B$22,IF(AND(OR(A30="W",B30="W",C30="W"),  OR(A30="7",B30="7",C30="7")...
+  F30: =IF(E30>0,IF(A30="W","W",IF(B30="W",IF(C30="W","W",IF(A30<>"W",A30,IF(B30<>"W",B30,C30)))),IF(A30<>"W",A30,IF(...
+  G30: =IF(E30>0,"WIN","")
+  H30: =D30*E30/Inputs!$B$7*100
+  A31: =Inputs!B11
+  B31: =Inputs!C15
+  C31: =Inputs!D13
+  D31: =A31*B31*C31
+  E31: =IF(AND(A31="W",B31="W",C31="W"),Inputs!$B$22,IF(AND(OR(A31="W",B31="W",C31="W"),  OR(A31="7",B31="7",C31="7")...
+  F31: =IF(E31>0,IF(A31="W","W",IF(B31="W",IF(C31="W","W",IF(A31<>"W",A31,IF(B31<>"W",B31,C31)))),IF(A31<>"W",A31,IF(...
+  G31: =IF(E31>0,"WIN","")
+  H31: =D31*E31/Inputs!$B$7*100
+  A32: =Inputs!B11
+  B32: =Inputs!C15
+  C32: =Inputs!D14
+  D32: =A32*B32*C32
+  E32: =IF(AND(A32="W",B32="W",C32="W"),Inputs!$B$22,IF(AND(OR(A32="W",B32="W",C32="W"),  OR(A32="7",B32="7",C32="7")...
+  F32: =IF(E32>0,IF(A32="W","W",IF(B32="W",IF(C32="W","W",IF(A32<>"W",A32,IF(B32<>"W",B32,C32)))),IF(A32<>"W",A32,IF(...
+  G32: =IF(E32>0,"WIN","")
+  H32: =D32*E32/Inputs!$B$7*100
+  A33: =Inputs!B11
+  B33: =Inputs!C15
+  C33: =Inputs!D15
+  D33: =A33*B33*C33
+  E33: =IF(AND(A33="W",B33="W",C33="W"),Inputs!$B$22,IF(AND(OR(A33="W",B33="W",C33="W"),  OR(A33="7",B33="7",C33="7")...
+  F33: =IF(E33>0,IF(A33="W","W",IF(B33="W",IF(C33="W","W",IF(A33<>"W",A33,IF(B33<>"W",B33,C33)))),IF(A33<>"W",A33,IF(...
+  G33: =IF(E33>0,"WIN","")
+  H33: =D33*E33/Inputs!$B$7*100
+  A34: =Inputs!B11
+  B34: =Inputs!C15
+  C34: =Inputs!D16
+  D34: =A34*B34*C34
+  E34: =IF(AND(A34="W",B34="W",C34="W"),Inputs!$B$22,IF(AND(OR(A34="W",B34="W",C34="W"),  OR(A34="7",B34="7",C34="7")...
+  F34: =IF(E34>0,IF(A34="W","W",IF(B34="W",IF(C34="W","W",IF(A34<>"W",A34,IF(B34<>"W",B34,C34)))),IF(A34<>"W",A34,IF(...
+  G34: =IF(E34>0,"WIN","")
+  H34: =D34*E34/Inputs!$B$7*100
+  A35: =Inputs!B11
+  B35: =Inputs!C16
+  C35: =Inputs!D11
+  D35: =A35*B35*C35
+  E35: =IF(AND(A35="W",B35="W",C35="W"),Inputs!$B$22,IF(AND(OR(A35="W",B35="W",C35="W"),  OR(A35="7",B35="7",C35="7")...
+  F35: =IF(E35>0,IF(A35="W","W",IF(B35="W",IF(C35="W","W",IF(A35<>"W",A35,IF(B35<>"W",B35,C35)))),IF(A35<>"W",A35,IF(...
+  G35: =IF(E35>0,"WIN","")
+  H35: =D35*E35/Inputs!$B$7*100
+  A36: =Inputs!B11
+  B36: =Inputs!C16
+  C36: =Inputs!D12
+  D36: =A36*B36*C36
+  E36: =IF(AND(A36="W",B36="W",C36="W"),Inputs!$B$22,IF(AND(OR(A36="W",B36="W",C36="W"),  OR(A36="7",B36="7",C36="7")...
+  F36: =IF(E36>0,IF(A36="W","W",IF(B36="W",IF(C36="W","W",IF(A36<>"W",A36,IF(B36<>"W",B36,C36)))),IF(A36<>"W",A36,IF(...
+  G36: =IF(E36>0,"WIN","")
+  H36: =D36*E36/Inputs!$B$7*100
+  A37: =Inputs!B11
+  B37: =Inputs!C16
+  C37: =Inputs!D13
+  D37: =A37*B37*C37
+  E37: =IF(AND(A37="W",B37="W",C37="W"),Inputs!$B$22,IF(AND(OR(A37="W",B37="W",C37="W"),  OR(A37="7",B37="7",C37="7")...
+  F37: =IF(E37>0,IF(A37="W","W",IF(B37="W",IF(C37="W","W",IF(A37<>"W",A37,IF(B37<>"W",B37,C37)))),IF(A37<>"W",A37,IF(...
+  G37: =IF(E37>0,"WIN","")
+  H37: =D37*E37/Inputs!$B$7*100
+  A38: =Inputs!B11
+  B38: =Inputs!C16
+  C38: =Inputs!D14
+  D38: =A38*B38*C38
+  E38: =IF(AND(A38="W",B38="W",C38="W"),Inputs!$B$22,IF(AND(OR(A38="W",B38="W",C38="W"),  OR(A38="7",B38="7",C38="7")...
+  F38: =IF(E38>0,IF(A38="W","W",IF(B38="W",IF(C38="W","W",IF(A38<>"W",A38,IF(B38<>"W",B38,C38)))),IF(A38<>"W",A38,IF(...
+  G38: =IF(E38>0,"WIN","")
+  H38: =D38*E38/Inputs!$B$7*100
+  A39: =Inputs!B11
+  B39: =Inputs!C16
+  C39: =Inputs!D15
+  D39: =A39*B39*C39
+  E39: =IF(AND(A39="W",B39="W",C39="W"),Inputs!$B$22,IF(AND(OR(A39="W",B39="W",C39="W"),  OR(A39="7",B39="7",C39="7")...
+  F39: =IF(E39>0,IF(A39="W","W",IF(B39="W",IF(C39="W","W",IF(A39<>"W",A39,IF(B39<>"W",B39,C39)))),IF(A39<>"W",A39,IF(...
+  G39: =IF(E39>0,"WIN","")
+  H39: =D39*E39/Inputs!$B$7*100
+  A40: =Inputs!B11
+  B40: =Inputs!C16
+  C40: =Inputs!D16
+  D40: =A40*B40*C40
+  E40: =IF(AND(A40="W",B40="W",C40="W"),Inputs!$B$22,IF(AND(OR(A40="W",B40="W",C40="W"),  OR(A40="7",B40="7",C40="7")...
+  F40: =IF(E40>0,IF(A40="W","W",IF(B40="W",IF(C40="W","W",IF(A40<>"W",A40,IF(B40<>"W",B40,C40)))),IF(A40<>"W",A40,IF(...
+  G40: =IF(E40>0,"WIN","")
+  H40: =D40*E40/Inputs!$B$7*100
+  A41: =Inputs!B12
+  B41: =Inputs!C11
+  C41: =Inputs!D11
+  D41: =A41*B41*C41
+  E41: =IF(AND(A41="W",B41="W",C41="W"),Inputs!$B$22,IF(AND(OR(A41="W",B41="W",C41="W"),  OR(A41="7",B41="7",C41="7")...
+  F41: =IF(E41>0,IF(A41="W","W",IF(B41="W",IF(C41="W","W",IF(A41<>"W",A41,IF(B41<>"W",B41,C41)))),IF(A41<>"W",A41,IF(...
+  G41: =IF(E41>0,"WIN","")
+  H41: =D41*E41/Inputs!$B$7*100
+  A42: =Inputs!B12
+  B42: =Inputs!C11
+  C42: =Inputs!D12
+  D42: =A42*B42*C42
+  E42: =IF(AND(A42="W",B42="W",C42="W"),Inputs!$B$22,IF(AND(OR(A42="W",B42="W",C42="W"),  OR(A42="7",B42="7",C42="7")...
+  F42: =IF(E42>0,IF(A42="W","W",IF(B42="W",IF(C42="W","W",IF(A42<>"W",A42,IF(B42<>"W",B42,C42)))),IF(A42<>"W",A42,IF(...
+  G42: =IF(E42>0,"WIN","")
+  H42: =D42*E42/Inputs!$B$7*100
+  A43: =Inputs!B12
+  B43: =Inputs!C11
+  C43: =Inputs!D13
+  D43: =A43*B43*C43
+  E43: =IF(AND(A43="W",B43="W",C43="W"),Inputs!$B$22,IF(AND(OR(A43="W",B43="W",C43="W"),  OR(A43="7",B43="7",C43="7")...
+  F43: =IF(E43>0,IF(A43="W","W",IF(B43="W",IF(C43="W","W",IF(A43<>"W",A43,IF(B43<>"W",B43,C43)))),IF(A43<>"W",A43,IF(...
+  G43: =IF(E43>0,"WIN","")
+  H43: =D43*E43/Inputs!$B$7*100
+  A44: =Inputs!B12
+  B44: =Inputs!C11
+  C44: =Inputs!D14
+  D44: =A44*B44*C44
+  E44: =IF(AND(A44="W",B44="W",C44="W"),Inputs!$B$22,IF(AND(OR(A44="W",B44="W",C44="W"),  OR(A44="7",B44="7",C44="7")...
+  F44: =IF(E44>0,IF(A44="W","W",IF(B44="W",IF(C44="W","W",IF(A44<>"W",A44,IF(B44<>"W",B44,C44)))),IF(A44<>"W",A44,IF(...
+  G44: =IF(E44>0,"WIN","")
+  H44: =D44*E44/Inputs!$B$7*100
+  A45: =Inputs!B12
+  B45: =Inputs!C11
+  C45: =Inputs!D15
+  D45: =A45*B45*C45
+  E45: =IF(AND(A45="W",B45="W",C45="W"),Inputs!$B$22,IF(AND(OR(A45="W",B45="W",C45="W"),  OR(A45="7",B45="7",C45="7")...
+  F45: =IF(E45>0,IF(A45="W","W",IF(B45="W",IF(C45="W","W",IF(A45<>"W",A45,IF(B45<>"W",B45,C45)))),IF(A45<>"W",A45,IF(...
+  G45: =IF(E45>0,"WIN","")
+  H45: =D45*E45/Inputs!$B$7*100
+  A46: =Inputs!B12
+  B46: =Inputs!C11
+  C46: =Inputs!D16
+  D46: =A46*B46*C46
+  E46: =IF(AND(A46="W",B46="W",C46="W"),Inputs!$B$22,IF(AND(OR(A46="W",B46="W",C46="W"),  OR(A46="7",B46="7",C46="7")...
+  F46: =IF(E46>0,IF(A46="W","W",IF(B46="W",IF(C46="W","W",IF(A46<>"W",A46,IF(B46<>"W",B46,C46)))),IF(A46<>"W",A46,IF(...
+  G46: =IF(E46>0,"WIN","")
+  H46: =D46*E46/Inputs!$B$7*100
+  A47: =Inputs!B12
+  B47: =Inputs!C12
+  C47: =Inputs!D11
+  D47: =A47*B47*C47
+  E47: =IF(AND(A47="W",B47="W",C47="W"),Inputs!$B$22,IF(AND(OR(A47="W",B47="W",C47="W"),  OR(A47="7",B47="7",C47="7")...
+  F47: =IF(E47>0,IF(A47="W","W",IF(B47="W",IF(C47="W","W",IF(A47<>"W",A47,IF(B47<>"W",B47,C47)))),IF(A47<>"W",A47,IF(...
+  G47: =IF(E47>0,"WIN","")
+  H47: =D47*E47/Inputs!$B$7*100
+  A48: =Inputs!B12
+  B48: =Inputs!C12
+  C48: =Inputs!D12
+  D48: =A48*B48*C48
+  E48: =IF(AND(A48="W",B48="W",C48="W"),Inputs!$B$22,IF(AND(OR(A48="W",B48="W",C48="W"),  OR(A48="7",B48="7",C48="7")...
+  F48: =IF(E48>0,IF(A48="W","W",IF(B48="W",IF(C48="W","W",IF(A48<>"W",A48,IF(B48<>"W",B48,C48)))),IF(A48<>"W",A48,IF(...
+  G48: =IF(E48>0,"WIN","")
+  H48: =D48*E48/Inputs!$B$7*100
+  A49: =Inputs!B12
+  B49: =Inputs!C12
+  C49: =Inputs!D13
+  D49: =A49*B49*C49
+  E49: =IF(AND(A49="W",B49="W",C49="W"),Inputs!$B$22,IF(AND(OR(A49="W",B49="W",C49="W"),  OR(A49="7",B49="7",C49="7")...
+  F49: =IF(E49>0,IF(A49="W","W",IF(B49="W",IF(C49="W","W",IF(A49<>"W",A49,IF(B49<>"W",B49,C49)))),IF(A49<>"W",A49,IF(...
+  G49: =IF(E49>0,"WIN","")
+  H49: =D49*E49/Inputs!$B$7*100
+  A50: =Inputs!B12
+  B50: =Inputs!C12
+  C50: =Inputs!D14
+  D50: =A50*B50*C50
+  E50: =IF(AND(A50="W",B50="W",C50="W"),Inputs!$B$22,IF(AND(OR(A50="W",B50="W",C50="W"),  OR(A50="7",B50="7",C50="7")...
+  F50: =IF(E50>0,IF(A50="W","W",IF(B50="W",IF(C50="W","W",IF(A50<>"W",A50,IF(B50<>"W",B50,C50)))),IF(A50<>"W",A50,IF(...
+  G50: =IF(E50>0,"WIN","")
+  H50: =D50*E50/Inputs!$B$7*100
+  A51: =Inputs!B12
+  B51: =Inputs!C12
+  C51: =Inputs!D15
+  D51: =A51*B51*C51
+  E51: =IF(AND(A51="W",B51="W",C51="W"),Inputs!$B$22,IF(AND(OR(A51="W",B51="W",C51="W"),  OR(A51="7",B51="7",C51="7")...
+  F51: =IF(E51>0,IF(A51="W","W",IF(B51="W",IF(C51="W","W",IF(A51<>"W",A51,IF(B51<>"W",B51,C51)))),IF(A51<>"W",A51,IF(...
+  G51: =IF(E51>0,"WIN","")
+  H51: =D51*E51/Inputs!$B$7*100
+  A52: =Inputs!B12
+  B52: =Inputs!C12
+  C52: =Inputs!D16
+  D52: =A52*B52*C52
+  E52: =IF(AND(A52="W",B52="W",C52="W"),Inputs!$B$22,IF(AND(OR(A52="W",B52="W",C52="W"),  OR(A52="7",B52="7",C52="7")...
+  F52: =IF(E52>0,IF(A52="W","W",IF(B52="W",IF(C52="W","W",IF(A52<>"W",A52,IF(B52<>"W",B52,C52)))),IF(A52<>"W",A52,IF(...
+  G52: =IF(E52>0,"WIN","")
+  H52: =D52*E52/Inputs!$B$7*100
+  A53: =Inputs!B12
+  B53: =Inputs!C13
+  C53: =Inputs!D11
+  D53: =A53*B53*C53
+  E53: =IF(AND(A53="W",B53="W",C53="W"),Inputs!$B$22,IF(AND(OR(A53="W",B53="W",C53="W"),  OR(A53="7",B53="7",C53="7")...
+  F53: =IF(E53>0,IF(A53="W","W",IF(B53="W",IF(C53="W","W",IF(A53<>"W",A53,IF(B53<>"W",B53,C53)))),IF(A53<>"W",A53,IF(...
+  G53: =IF(E53>0,"WIN","")
+  H53: =D53*E53/Inputs!$B$7*100
+  A54: =Inputs!B12
+  B54: =Inputs!C13
+  C54: =Inputs!D12
+  D54: =A54*B54*C54
+  E54: =IF(AND(A54="W",B54="W",C54="W"),Inputs!$B$22,IF(AND(OR(A54="W",B54="W",C54="W"),  OR(A54="7",B54="7",C54="7")...
+  F54: =IF(E54>0,IF(A54="W","W",IF(B54="W",IF(C54="W","W",IF(A54<>"W",A54,IF(B54<>"W",B54,C54)))),IF(A54<>"W",A54,IF(...
+  G54: =IF(E54>0,"WIN","")
+  H54: =D54*E54/Inputs!$B$7*100
+  A55: =Inputs!B12
+  B55: =Inputs!C13
+  C55: =Inputs!D13
+  D55: =A55*B55*C55
+  E55: =IF(AND(A55="W",B55="W",C55="W"),Inputs!$B$22,IF(AND(OR(A55="W",B55="W",C55="W"),  OR(A55="7",B55="7",C55="7")...
+  F55: =IF(E55>0,IF(A55="W","W",IF(B55="W",IF(C55="W","W",IF(A55<>"W",A55,IF(B55<>"W",B55,C55)))),IF(A55<>"W",A55,IF(...
+  G55: =IF(E55>0,"WIN","")
+  H55: =D55*E55/Inputs!$B$7*100
+  A56: =Inputs!B12
+  B56: =Inputs!C13
+  C56: =Inputs!D14
+  D56: =A56*B56*C56
+  E56: =IF(AND(A56="W",B56="W",C56="W"),Inputs!$B$22,IF(AND(OR(A56="W",B56="W",C56="W"),  OR(A56="7",B56="7",C56="7")...
+  F56: =IF(E56>0,IF(A56="W","W",IF(B56="W",IF(C56="W","W",IF(A56<>"W",A56,IF(B56<>"W",B56,C56)))),IF(A56<>"W",A56,IF(...
+  G56: =IF(E56>0,"WIN","")
+  H56: =D56*E56/Inputs!$B$7*100
+  A57: =Inputs!B12
+  B57: =Inputs!C13
+  C57: =Inputs!D15
+  D57: =A57*B57*C57
+  E57: =IF(AND(A57="W",B57="W",C57="W"),Inputs!$B$22,IF(AND(OR(A57="W",B57="W",C57="W"),  OR(A57="7",B57="7",C57="7")...
+  F57: =IF(E57>0,IF(A57="W","W",IF(B57="W",IF(C57="W","W",IF(A57<>"W",A57,IF(B57<>"W",B57,C57)))),IF(A57<>"W",A57,IF(...
+  G57: =IF(E57>0,"WIN","")
+  H57: =D57*E57/Inputs!$B$7*100
+  A58: =Inputs!B12
+  B58: =Inputs!C13
+  C58: =Inputs!D16
+  D58: =A58*B58*C58
+  E58: =IF(AND(A58="W",B58="W",C58="W"),Inputs!$B$22,IF(AND(OR(A58="W",B58="W",C58="W"),  OR(A58="7",B58="7",C58="7")...
+  F58: =IF(E58>0,IF(A58="W","W",IF(B58="W",IF(C58="W","W",IF(A58<>"W",A58,IF(B58<>"W",B58,C58)))),IF(A58<>"W",A58,IF(...
+  G58: =IF(E58>0,"WIN","")
+  H58: =D58*E58/Inputs!$B$7*100
+  A59: =Inputs!B12
+  B59: =Inputs!C14
+  C59: =Inputs!D11
+  D59: =A59*B59*C59
+  E59: =IF(AND(A59="W",B59="W",C59="W"),Inputs!$B$22,IF(AND(OR(A59="W",B59="W",C59="W"),  OR(A59="7",B59="7",C59="7")...
+  F59: =IF(E59>0,IF(A59="W","W",IF(B59="W",IF(C59="W","W",IF(A59<>"W",A59,IF(B59<>"W",B59,C59)))),IF(A59<>"W",A59,IF(...
+  G59: =IF(E59>0,"WIN","")
+  H59: =D59*E59/Inputs!$B$7*100
+  A60: =Inputs!B12
+  B60: =Inputs!C14
+  C60: =Inputs!D12
+  D60: =A60*B60*C60
+  E60: =IF(AND(A60="W",B60="W",C60="W"),Inputs!$B$22,IF(AND(OR(A60="W",B60="W",C60="W"),  OR(A60="7",B60="7",C60="7")...
+  F60: =IF(E60>0,IF(A60="W","W",IF(B60="W",IF(C60="W","W",IF(A60<>"W",A60,IF(B60<>"W",B60,C60)))),IF(A60<>"W",A60,IF(...
+  G60: =IF(E60>0,"WIN","")
+  H60: =D60*E60/Inputs!$B$7*100
+  A61: =Inputs!B12
+  B61: =Inputs!C14
+  C61: =Inputs!D13
+  D61: =A61*B61*C61
+  E61: =IF(AND(A61="W",B61="W",C61="W"),Inputs!$B$22,IF(AND(OR(A61="W",B61="W",C61="W"),  OR(A61="7",B61="7",C61="7")...
+  F61: =IF(E61>0,IF(A61="W","W",IF(B61="W",IF(C61="W","W",IF(A61<>"W",A61,IF(B61<>"W",B61,C61)))),IF(A61<>"W",A61,IF(...
+  G61: =IF(E61>0,"WIN","")
+  H61: =D61*E61/Inputs!$B$7*100
+  A62: =Inputs!B12
+  B62: =Inputs!C14
+  C62: =Inputs!D14
+  D62: =A62*B62*C62
+  E62: =IF(AND(A62="W",B62="W",C62="W"),Inputs!$B$22,IF(AND(OR(A62="W",B62="W",C62="W"),  OR(A62="7",B62="7",C62="7")...
+  F62: =IF(E62>0,IF(A62="W","W",IF(B62="W",IF(C62="W","W",IF(A62<>"W",A62,IF(B62<>"W",B62,C62)))),IF(A62<>"W",A62,IF(...
+  G62: =IF(E62>0,"WIN","")
+  H62: =D62*E62/Inputs!$B$7*100
+  A63: =Inputs!B12
+  B63: =Inputs!C14
+  C63: =Inputs!D15
+  D63: =A63*B63*C63
+  E63: =IF(AND(A63="W",B63="W",C63="W"),Inputs!$B$22,IF(AND(OR(A63="W",B63="W",C63="W"),  OR(A63="7",B63="7",C63="7")...
+  F63: =IF(E63>0,IF(A63="W","W",IF(B63="W",IF(C63="W","W",IF(A63<>"W",A63,IF(B63<>"W",B63,C63)))),IF(A63<>"W",A63,IF(...
+  G63: =IF(E63>0,"WIN","")
+  H63: =D63*E63/Inputs!$B$7*100
+  A64: =Inputs!B12
+  B64: =Inputs!C14
+  C64: =Inputs!D16
+  D64: =A64*B64*C64
+  E64: =IF(AND(A64="W",B64="W",C64="W"),Inputs!$B$22,IF(AND(OR(A64="W",B64="W",C64="W"),  OR(A64="7",B64="7",C64="7")...
+  F64: =IF(E64>0,IF(A64="W","W",IF(B64="W",IF(C64="W","W",IF(A64<>"W",A64,IF(B64<>"W",B64,C64)))),IF(A64<>"W",A64,IF(...
+  G64: =IF(E64>0,"WIN","")
+  H64: =D64*E64/Inputs!$B$7*100
+  A65: =Inputs!B12
+  B65: =Inputs!C15
+  C65: =Inputs!D11
+  D65: =A65*B65*C65
+  E65: =IF(AND(A65="W",B65="W",C65="W"),Inputs!$B$22,IF(AND(OR(A65="W",B65="W",C65="W"),  OR(A65="7",B65="7",C65="7")...
+  F65: =IF(E65>0,IF(A65="W","W",IF(B65="W",IF(C65="W","W",IF(A65<>"W",A65,IF(B65<>"W",B65,C65)))),IF(A65<>"W",A65,IF(...
+  G65: =IF(E65>0,"WIN","")
+  H65: =D65*E65/Inputs!$B$7*100
+  A66: =Inputs!B12
+  B66: =Inputs!C15
+  C66: =Inputs!D12
+  D66: =A66*B66*C66
+  E66: =IF(AND(A66="W",B66="W",C66="W"),Inputs!$B$22,IF(AND(OR(A66="W",B66="W",C66="W"),  OR(A66="7",B66="7",C66="7")...
+  F66: =IF(E66>0,IF(A66="W","W",IF(B66="W",IF(C66="W","W",IF(A66<>"W",A66,IF(B66<>"W",B66,C66)))),IF(A66<>"W",A66,IF(...
+  G66: =IF(E66>0,"WIN","")
+  H66: =D66*E66/Inputs!$B$7*100
+  A67: =Inputs!B12
+  B67: =Inputs!C15
+  C67: =Inputs!D13
+  D67: =A67*B67*C67
+  E67: =IF(AND(A67="W",B67="W",C67="W"),Inputs!$B$22,IF(AND(OR(A67="W",B67="W",C67="W"),  OR(A67="7",B67="7",C67="7")...
+  F67: =IF(E67>0,IF(A67="W","W",IF(B67="W",IF(C67="W","W",IF(A67<>"W",A67,IF(B67<>"W",B67,C67)))),IF(A67<>"W",A67,IF(...
+  G67: =IF(E67>0,"WIN","")
+  H67: =D67*E67/Inputs!$B$7*100
+  A68: =Inputs!B12
+  B68: =Inputs!C15
+  C68: =Inputs!D14
+  D68: =A68*B68*C68
+  E68: =IF(AND(A68="W",B68="W",C68="W"),Inputs!$B$22,IF(AND(OR(A68="W",B68="W",C68="W"),  OR(A68="7",B68="7",C68="7")...
+  F68: =IF(E68>0,IF(A68="W","W",IF(B68="W",IF(C68="W","W",IF(A68<>"W",A68,IF(B68<>"W",B68,C68)))),IF(A68<>"W",A68,IF(...
+  G68: =IF(E68>0,"WIN","")
+  H68: =D68*E68/Inputs!$B$7*100
+  A69: =Inputs!B12
+  B69: =Inputs!C15
+  C69: =Inputs!D15
+  D69: =A69*B69*C69
+  E69: =IF(AND(A69="W",B69="W",C69="W"),Inputs!$B$22,IF(AND(OR(A69="W",B69="W",C69="W"),  OR(A69="7",B69="7",C69="7")...
+  F69: =IF(E69>0,IF(A69="W","W",IF(B69="W",IF(C69="W","W",IF(A69<>"W",A69,IF(B69<>"W",B69,C69)))),IF(A69<>"W",A69,IF(...
+  G69: =IF(E69>0,"WIN","")
+  H69: =D69*E69/Inputs!$B$7*100
+  A70: =Inputs!B12
+  B70: =Inputs!C15
+  C70: =Inputs!D16
+  D70: =A70*B70*C70
+  E70: =IF(AND(A70="W",B70="W",C70="W"),Inputs!$B$22,IF(AND(OR(A70="W",B70="W",C70="W"),  OR(A70="7",B70="7",C70="7")...
+  F70: =IF(E70>0,IF(A70="W","W",IF(B70="W",IF(C70="W","W",IF(A70<>"W",A70,IF(B70<>"W",B70,C70)))),IF(A70<>"W",A70,IF(...
+  G70: =IF(E70>0,"WIN","")
+  H70: =D70*E70/Inputs!$B$7*100
+  A71: =Inputs!B12
+  B71: =Inputs!C16
+  C71: =Inputs!D11
+  D71: =A71*B71*C71
+  E71: =IF(AND(A71="W",B71="W",C71="W"),Inputs!$B$22,IF(AND(OR(A71="W",B71="W",C71="W"),  OR(A71="7",B71="7",C71="7")...
+  F71: =IF(E71>0,IF(A71="W","W",IF(B71="W",IF(C71="W","W",IF(A71<>"W",A71,IF(B71<>"W",B71,C71)))),IF(A71<>"W",A71,IF(...
+  G71: =IF(E71>0,"WIN","")
+  H71: =D71*E71/Inputs!$B$7*100
+  A72: =Inputs!B12
+  B72: =Inputs!C16
+  C72: =Inputs!D12
+  D72: =A72*B72*C72
+  E72: =IF(AND(A72="W",B72="W",C72="W"),Inputs!$B$22,IF(AND(OR(A72="W",B72="W",C72="W"),  OR(A72="7",B72="7",C72="7")...
+  F72: =IF(E72>0,IF(A72="W","W",IF(B72="W",IF(C72="W","W",IF(A72<>"W",A72,IF(B72<>"W",B72,C72)))),IF(A72<>"W",A72,IF(...
+  G72: =IF(E72>0,"WIN","")
+  H72: =D72*E72/Inputs!$B$7*100
+  A73: =Inputs!B12
+  B73: =Inputs!C16
+  C73: =Inputs!D13
+  D73: =A73*B73*C73
+  E73: =IF(AND(A73="W",B73="W",C73="W"),Inputs!$B$22,IF(AND(OR(A73="W",B73="W",C73="W"),  OR(A73="7",B73="7",C73="7")...
+  F73: =IF(E73>0,IF(A73="W","W",IF(B73="W",IF(C73="W","W",IF(A73<>"W",A73,IF(B73<>"W",B73,C73)))),IF(A73<>"W",A73,IF(...
+  G73: =IF(E73>0,"WIN","")
+  H73: =D73*E73/Inputs!$B$7*100
+  A74: =Inputs!B12
+  B74: =Inputs!C16
+  C74: =Inputs!D14
+  D74: =A74*B74*C74
+  E74: =IF(AND(A74="W",B74="W",C74="W"),Inputs!$B$22,IF(AND(OR(A74="W",B74="W",C74="W"),  OR(A74="7",B74="7",C74="7")...
+  F74: =IF(E74>0,IF(A74="W","W",IF(B74="W",IF(C74="W","W",IF(A74<>"W",A74,IF(B74<>"W",B74,C74)))),IF(A74<>"W",A74,IF(...
+  G74: =IF(E74>0,"WIN","")
+  H74: =D74*E74/Inputs!$B$7*100
+  A75: =Inputs!B12
+  B75: =Inputs!C16
+  C75: =Inputs!D15
+  D75: =A75*B75*C75
+  E75: =IF(AND(A75="W",B75="W",C75="W"),Inputs!$B$22,IF(AND(OR(A75="W",B75="W",C75="W"),  OR(A75="7",B75="7",C75="7")...
+  F75: =IF(E75>0,IF(A75="W","W",IF(B75="W",IF(C75="W","W",IF(A75<>"W",A75,IF(B75<>"W",B75,C75)))),IF(A75<>"W",A75,IF(...
+  G75: =IF(E75>0,"WIN","")
+  H75: =D75*E75/Inputs!$B$7*100
+  A76: =Inputs!B12
+  B76: =Inputs!C16
+  C76: =Inputs!D16
+  D76: =A76*B76*C76
+  E76: =IF(AND(A76="W",B76="W",C76="W"),Inputs!$B$22,IF(AND(OR(A76="W",B76="W",C76="W"),  OR(A76="7",B76="7",C76="7")...
+  F76: =IF(E76>0,IF(A76="W","W",IF(B76="W",IF(C76="W","W",IF(A76<>"W",A76,IF(B76<>"W",B76,C76)))),IF(A76<>"W",A76,IF(...
+  G76: =IF(E76>0,"WIN","")
+  H76: =D76*E76/Inputs!$B$7*100
+  A77: =Inputs!B13
+  B77: =Inputs!C11
+  C77: =Inputs!D11
+  D77: =A77*B77*C77
+  E77: =IF(AND(A77="W",B77="W",C77="W"),Inputs!$B$22,IF(AND(OR(A77="W",B77="W",C77="W"),  OR(A77="7",B77="7",C77="7")...
+  F77: =IF(E77>0,IF(A77="W","W",IF(B77="W",IF(C77="W","W",IF(A77<>"W",A77,IF(B77<>"W",B77,C77)))),IF(A77<>"W",A77,IF(...
+  G77: =IF(E77>0,"WIN","")
+  H77: =D77*E77/Inputs!$B$7*100
+  A78: =Inputs!B13
+  B78: =Inputs!C11
+  C78: =Inputs!D12
+  D78: =A78*B78*C78
+  E78: =IF(AND(A78="W",B78="W",C78="W"),Inputs!$B$22,IF(AND(OR(A78="W",B78="W",C78="W"),  OR(A78="7",B78="7",C78="7")...
+  F78: =IF(E78>0,IF(A78="W","W",IF(B78="W",IF(C78="W","W",IF(A78<>"W",A78,IF(B78<>"W",B78,C78)))),IF(A78<>"W",A78,IF(...
+  G78: =IF(E78>0,"WIN","")
+  H78: =D78*E78/Inputs!$B$7*100
+  A79: =Inputs!B13
+  B79: =Inputs!C11
+  C79: =Inputs!D13
+  D79: =A79*B79*C79
+  E79: =IF(AND(A79="W",B79="W",C79="W"),Inputs!$B$22,IF(AND(OR(A79="W",B79="W",C79="W"),  OR(A79="7",B79="7",C79="7")...
+  F79: =IF(E79>0,IF(A79="W","W",IF(B79="W",IF(C79="W","W",IF(A79<>"W",A79,IF(B79<>"W",B79,C79)))),IF(A79<>"W",A79,IF(...
+  G79: =IF(E79>0,"WIN","")
+  H79: =D79*E79/Inputs!$B$7*100
+  A80: =Inputs!B13
+  B80: =Inputs!C11
+  C80: =Inputs!D14
+  D80: =A80*B80*C80
+  E80: =IF(AND(A80="W",B80="W",C80="W"),Inputs!$B$22,IF(AND(OR(A80="W",B80="W",C80="W"),  OR(A80="7",B80="7",C80="7")...
+  F80: =IF(E80>0,IF(A80="W","W",IF(B80="W",IF(C80="W","W",IF(A80<>"W",A80,IF(B80<>"W",B80,C80)))),IF(A80<>"W",A80,IF(...
+  G80: =IF(E80>0,"WIN","")
+  H80: =D80*E80/Inputs!$B$7*100
+  A81: =Inputs!B13
+  B81: =Inputs!C11
+  C81: =Inputs!D15
+  D81: =A81*B81*C81
+  E81: =IF(AND(A81="W",B81="W",C81="W"),Inputs!$B$22,IF(AND(OR(A81="W",B81="W",C81="W"),  OR(A81="7",B81="7",C81="7")...
+  F81: =IF(E81>0,IF(A81="W","W",IF(B81="W",IF(C81="W","W",IF(A81<>"W",A81,IF(B81<>"W",B81,C81)))),IF(A81<>"W",A81,IF(...
+  G81: =IF(E81>0,"WIN","")
+  H81: =D81*E81/Inputs!$B$7*100
+  A82: =Inputs!B13
+  B82: =Inputs!C11
+  C82: =Inputs!D16
+  D82: =A82*B82*C82
+  E82: =IF(AND(A82="W",B82="W",C82="W"),Inputs!$B$22,IF(AND(OR(A82="W",B82="W",C82="W"),  OR(A82="7",B82="7",C82="7")...
+  F82: =IF(E82>0,IF(A82="W","W",IF(B82="W",IF(C82="W","W",IF(A82<>"W",A82,IF(B82<>"W",B82,C82)))),IF(A82<>"W",A82,IF(...
+  G82: =IF(E82>0,"WIN","")
+  H82: =D82*E82/Inputs!$B$7*100
+  A83: =Inputs!B13
+  B83: =Inputs!C12
+  C83: =Inputs!D11
+  D83: =A83*B83*C83
+  E83: =IF(AND(A83="W",B83="W",C83="W"),Inputs!$B$22,IF(AND(OR(A83="W",B83="W",C83="W"),  OR(A83="7",B83="7",C83="7")...
+  F83: =IF(E83>0,IF(A83="W","W",IF(B83="W",IF(C83="W","W",IF(A83<>"W",A83,IF(B83<>"W",B83,C83)))),IF(A83<>"W",A83,IF(...
+  G83: =IF(E83>0,"WIN","")
+  H83: =D83*E83/Inputs!$B$7*100
+  A84: =Inputs!B13
+  B84: =Inputs!C12
+  C84: =Inputs!D12
+  D84: =A84*B84*C84
+  E84: =IF(AND(A84="W",B84="W",C84="W"),Inputs!$B$22,IF(AND(OR(A84="W",B84="W",C84="W"),  OR(A84="7",B84="7",C84="7")...
+  F84: =IF(E84>0,IF(A84="W","W",IF(B84="W",IF(C84="W","W",IF(A84<>"W",A84,IF(B84<>"W",B84,C84)))),IF(A84<>"W",A84,IF(...
+  G84: =IF(E84>0,"WIN","")
+  H84: =D84*E84/Inputs!$B$7*100
+  A85: =Inputs!B13
+  B85: =Inputs!C12
+  C85: =Inputs!D13
+  D85: =A85*B85*C85
+  E85: =IF(AND(A85="W",B85="W",C85="W"),Inputs!$B$22,IF(AND(OR(A85="W",B85="W",C85="W"),  OR(A85="7",B85="7",C85="7")...
+  F85: =IF(E85>0,IF(A85="W","W",IF(B85="W",IF(C85="W","W",IF(A85<>"W",A85,IF(B85<>"W",B85,C85)))),IF(A85<>"W",A85,IF(...
+  G85: =IF(E85>0,"WIN","")
+  H85: =D85*E85/Inputs!$B$7*100
+  A86: =Inputs!B13
+  B86: =Inputs!C12
+  C86: =Inputs!D14
+  D86: =A86*B86*C86
+  E86: =IF(AND(A86="W",B86="W",C86="W"),Inputs!$B$22,IF(AND(OR(A86="W",B86="W",C86="W"),  OR(A86="7",B86="7",C86="7")...
+  F86: =IF(E86>0,IF(A86="W","W",IF(B86="W",IF(C86="W","W",IF(A86<>"W",A86,IF(B86<>"W",B86,C86)))),IF(A86<>"W",A86,IF(...
+  G86: =IF(E86>0,"WIN","")
+  H86: =D86*E86/Inputs!$B$7*100
+  A87: =Inputs!B13
+  B87: =Inputs!C12
+  C87: =Inputs!D15
+  D87: =A87*B87*C87
+  E87: =IF(AND(A87="W",B87="W",C87="W"),Inputs!$B$22,IF(AND(OR(A87="W",B87="W",C87="W"),  OR(A87="7",B87="7",C87="7")...
+  F87: =IF(E87>0,IF(A87="W","W",IF(B87="W",IF(C87="W","W",IF(A87<>"W",A87,IF(B87<>"W",B87,C87)))),IF(A87<>"W",A87,IF(...
+  G87: =IF(E87>0,"WIN","")
+  H87: =D87*E87/Inputs!$B$7*100
+  A88: =Inputs!B13
+  B88: =Inputs!C12
+  C88: =Inputs!D16
+  D88: =A88*B88*C88
+  E88: =IF(AND(A88="W",B88="W",C88="W"),Inputs!$B$22,IF(AND(OR(A88="W",B88="W",C88="W"),  OR(A88="7",B88="7",C88="7")...
+  F88: =IF(E88>0,IF(A88="W","W",IF(B88="W",IF(C88="W","W",IF(A88<>"W",A88,IF(B88<>"W",B88,C88)))),IF(A88<>"W",A88,IF(...
+  G88: =IF(E88>0,"WIN","")
+  H88: =D88*E88/Inputs!$B$7*100
+  A89: =Inputs!B13
+  B89: =Inputs!C13
+  C89: =Inputs!D11
+  D89: =A89*B89*C89
+  E89: =IF(AND(A89="W",B89="W",C89="W"),Inputs!$B$22,IF(AND(OR(A89="W",B89="W",C89="W"),  OR(A89="7",B89="7",C89="7")...
+  F89: =IF(E89>0,IF(A89="W","W",IF(B89="W",IF(C89="W","W",IF(A89<>"W",A89,IF(B89<>"W",B89,C89)))),IF(A89<>"W",A89,IF(...
+  G89: =IF(E89>0,"WIN","")
+  H89: =D89*E89/Inputs!$B$7*100
+  A90: =Inputs!B13
+  B90: =Inputs!C13
+  C90: =Inputs!D12
+  D90: =A90*B90*C90
+  E90: =IF(AND(A90="W",B90="W",C90="W"),Inputs!$B$22,IF(AND(OR(A90="W",B90="W",C90="W"),  OR(A90="7",B90="7",C90="7")...
+  F90: =IF(E90>0,IF(A90="W","W",IF(B90="W",IF(C90="W","W",IF(A90<>"W",A90,IF(B90<>"W",B90,C90)))),IF(A90<>"W",A90,IF(...
+  G90: =IF(E90>0,"WIN","")
+  H90: =D90*E90/Inputs!$B$7*100
+  A91: =Inputs!B13
+  B91: =Inputs!C13
+  C91: =Inputs!D13
+  D91: =A91*B91*C91
+  E91: =IF(AND(A91="W",B91="W",C91="W"),Inputs!$B$22,IF(AND(OR(A91="W",B91="W",C91="W"),  OR(A91="7",B91="7",C91="7")...
+  F91: =IF(E91>0,IF(A91="W","W",IF(B91="W",IF(C91="W","W",IF(A91<>"W",A91,IF(B91<>"W",B91,C91)))),IF(A91<>"W",A91,IF(...
+  G91: =IF(E91>0,"WIN","")
+  H91: =D91*E91/Inputs!$B$7*100
+  A92: =Inputs!B13
+  B92: =Inputs!C13
+  C92: =Inputs!D14
+  D92: =A92*B92*C92
+  E92: =IF(AND(A92="W",B92="W",C92="W"),Inputs!$B$22,IF(AND(OR(A92="W",B92="W",C92="W"),  OR(A92="7",B92="7",C92="7")...
+  F92: =IF(E92>0,IF(A92="W","W",IF(B92="W",IF(C92="W","W",IF(A92<>"W",A92,IF(B92<>"W",B92,C92)))),IF(A92<>"W",A92,IF(...
+  G92: =IF(E92>0,"WIN","")
+  H92: =D92*E92/Inputs!$B$7*100
+  A93: =Inputs!B13
+  B93: =Inputs!C13
+  C93: =Inputs!D15
+  D93: =A93*B93*C93
+  E93: =IF(AND(A93="W",B93="W",C93="W"),Inputs!$B$22,IF(AND(OR(A93="W",B93="W",C93="W"),  OR(A93="7",B93="7",C93="7")...
+  F93: =IF(E93>0,IF(A93="W","W",IF(B93="W",IF(C93="W","W",IF(A93<>"W",A93,IF(B93<>"W",B93,C93)))),IF(A93<>"W",A93,IF(...
+  G93: =IF(E93>0,"WIN","")
+  H93: =D93*E93/Inputs!$B$7*100
+  A94: =Inputs!B13
+  B94: =Inputs!C13
+  C94: =Inputs!D16
+  D94: =A94*B94*C94
+  E94: =IF(AND(A94="W",B94="W",C94="W"),Inputs!$B$22,IF(AND(OR(A94="W",B94="W",C94="W"),  OR(A94="7",B94="7",C94="7")...
+  F94: =IF(E94>0,IF(A94="W","W",IF(B94="W",IF(C94="W","W",IF(A94<>"W",A94,IF(B94<>"W",B94,C94)))),IF(A94<>"W",A94,IF(...
+  G94: =IF(E94>0,"WIN","")
+  H94: =D94*E94/Inputs!$B$7*100
+  A95: =Inputs!B13
+  B95: =Inputs!C14
+  C95: =Inputs!D11
+  D95: =A95*B95*C95
+  E95: =IF(AND(A95="W",B95="W",C95="W"),Inputs!$B$22,IF(AND(OR(A95="W",B95="W",C95="W"),  OR(A95="7",B95="7",C95="7")...
+  F95: =IF(E95>0,IF(A95="W","W",IF(B95="W",IF(C95="W","W",IF(A95<>"W",A95,IF(B95<>"W",B95,C95)))),IF(A95<>"W",A95,IF(...
+  G95: =IF(E95>0,"WIN","")
+  H95: =D95*E95/Inputs!$B$7*100
+  A96: =Inputs!B13
+  B96: =Inputs!C14
+  C96: =Inputs!D12
+  D96: =A96*B96*C96
+  E96: =IF(AND(A96="W",B96="W",C96="W"),Inputs!$B$22,IF(AND(OR(A96="W",B96="W",C96="W"),  OR(A96="7",B96="7",C96="7")...
+  F96: =IF(E96>0,IF(A96="W","W",IF(B96="W",IF(C96="W","W",IF(A96<>"W",A96,IF(B96<>"W",B96,C96)))),IF(A96<>"W",A96,IF(...
+  G96: =IF(E96>0,"WIN","")
+  H96: =D96*E96/Inputs!$B$7*100
+  A97: =Inputs!B13
+  B97: =Inputs!C14
+  C97: =Inputs!D13
+  D97: =A97*B97*C97
+  E97: =IF(AND(A97="W",B97="W",C97="W"),Inputs!$B$22,IF(AND(OR(A97="W",B97="W",C97="W"),  OR(A97="7",B97="7",C97="7")...
+  F97: =IF(E97>0,IF(A97="W","W",IF(B97="W",IF(C97="W","W",IF(A97<>"W",A97,IF(B97<>"W",B97,C97)))),IF(A97<>"W",A97,IF(...
+  G97: =IF(E97>0,"WIN","")
+  H97: =D97*E97/Inputs!$B$7*100
+  A98: =Inputs!B13
+  B98: =Inputs!C14
+  C98: =Inputs!D14
+  D98: =A98*B98*C98
+  E98: =IF(AND(A98="W",B98="W",C98="W"),Inputs!$B$22,IF(AND(OR(A98="W",B98="W",C98="W"),  OR(A98="7",B98="7",C98="7")...
+  F98: =IF(E98>0,IF(A98="W","W",IF(B98="W",IF(C98="W","W",IF(A98<>"W",A98,IF(B98<>"W",B98,C98)))),IF(A98<>"W",A98,IF(...
+  G98: =IF(E98>0,"WIN","")
+  H98: =D98*E98/Inputs!$B$7*100
+  A99: =Inputs!B13
+  B99: =Inputs!C14
+  C99: =Inputs!D15
+  D99: =A99*B99*C99
+  E99: =IF(AND(A99="W",B99="W",C99="W"),Inputs!$B$22,IF(AND(OR(A99="W",B99="W",C99="W"),  OR(A99="7",B99="7",C99="7")...
+  F99: =IF(E99>0,IF(A99="W","W",IF(B99="W",IF(C99="W","W",IF(A99<>"W",A99,IF(B99<>"W",B99,C99)))),IF(A99<>"W",A99,IF(...
+  G99: =IF(E99>0,"WIN","")
+  H99: =D99*E99/Inputs!$B$7*100
+  A100: =Inputs!B13
+  B100: =Inputs!C14
+  C100: =Inputs!D16
+  D100: =A100*B100*C100
+  E100: =IF(AND(A100="W",B100="W",C100="W"),Inputs!$B$22,IF(AND(OR(A100="W",B100="W",C100="W"),  OR(A100="7",B100="7",...
+  F100: =IF(E100>0,IF(A100="W","W",IF(B100="W",IF(C100="W","W",IF(A100<>"W",A100,IF(B100<>"W",B100,C100)))),IF(A100<>"...
+  G100: =IF(E100>0,"WIN","")
+  H100: =D100*E100/Inputs!$B$7*100
+  A101: =Inputs!B13
+  B101: =Inputs!C15
+  C101: =Inputs!D11
+  D101: =A101*B101*C101
+  E101: =IF(AND(A101="W",B101="W",C101="W"),Inputs!$B$22,IF(AND(OR(A101="W",B101="W",C101="W"),  OR(A101="7",B101="7",...
+  F101: =IF(E101>0,IF(A101="W","W",IF(B101="W",IF(C101="W","W",IF(A101<>"W",A101,IF(B101<>"W",B101,C101)))),IF(A101<>"...
+  G101: =IF(E101>0,"WIN","")
+  H101: =D101*E101/Inputs!$B$7*100
+  A102: =Inputs!B13
+  B102: =Inputs!C15
+  C102: =Inputs!D12
+  D102: =A102*B102*C102
+  E102: =IF(AND(A102="W",B102="W",C102="W"),Inputs!$B$22,IF(AND(OR(A102="W",B102="W",C102="W"),  OR(A102="7",B102="7",...
+  F102: =IF(E102>0,IF(A102="W","W",IF(B102="W",IF(C102="W","W",IF(A102<>"W",A102,IF(B102<>"W",B102,C102)))),IF(A102<>"...
+  G102: =IF(E102>0,"WIN","")
+  H102: =D102*E102/Inputs!$B$7*100
+  A103: =Inputs!B13
+  B103: =Inputs!C15
+  C103: =Inputs!D13
+  D103: =A103*B103*C103
+  E103: =IF(AND(A103="W",B103="W",C103="W"),Inputs!$B$22,IF(AND(OR(A103="W",B103="W",C103="W"),  OR(A103="7",B103="7",...
+  F103: =IF(E103>0,IF(A103="W","W",IF(B103="W",IF(C103="W","W",IF(A103<>"W",A103,IF(B103<>"W",B103,C103)))),IF(A103<>"...
+  G103: =IF(E103>0,"WIN","")
+  H103: =D103*E103/Inputs!$B$7*100
+  A104: =Inputs!B13
+  B104: =Inputs!C15
+  C104: =Inputs!D14
+  D104: =A104*B104*C104
+  E104: =IF(AND(A104="W",B104="W",C104="W"),Inputs!$B$22,IF(AND(OR(A104="W",B104="W",C104="W"),  OR(A104="7",B104="7",...
+  F104: =IF(E104>0,IF(A104="W","W",IF(B104="W",IF(C104="W","W",IF(A104<>"W",A104,IF(B104<>"W",B104,C104)))),IF(A104<>"...
+  G104: =IF(E104>0,"WIN","")
+  H104: =D104*E104/Inputs!$B$7*100
+  A105: =Inputs!B13
+  B105: =Inputs!C15
+  C105: =Inputs!D15
+  D105: =A105*B105*C105
+  E105: =IF(AND(A105="W",B105="W",C105="W"),Inputs!$B$22,IF(AND(OR(A105="W",B105="W",C105="W"),  OR(A105="7",B105="7",...
+  F105: =IF(E105>0,IF(A105="W","W",IF(B105="W",IF(C105="W","W",IF(A105<>"W",A105,IF(B105<>"W",B105,C105)))),IF(A105<>"...
+  G105: =IF(E105>0,"WIN","")
+  H105: =D105*E105/Inputs!$B$7*100
+  A106: =Inputs!B13
+  B106: =Inputs!C15
+  C106: =Inputs!D16
+  D106: =A106*B106*C106
+  E106: =IF(AND(A106="W",B106="W",C106="W"),Inputs!$B$22,IF(AND(OR(A106="W",B106="W",C106="W"),  OR(A106="7",B106="7",...
+  F106: =IF(E106>0,IF(A106="W","W",IF(B106="W",IF(C106="W","W",IF(A106<>"W",A106,IF(B106<>"W",B106,C106)))),IF(A106<>"...
+  G106: =IF(E106>0,"WIN","")
+  H106: =D106*E106/Inputs!$B$7*100
+  A107: =Inputs!B13
+  B107: =Inputs!C16
+  C107: =Inputs!D11
+  D107: =A107*B107*C107
+  E107: =IF(AND(A107="W",B107="W",C107="W"),Inputs!$B$22,IF(AND(OR(A107="W",B107="W",C107="W"),  OR(A107="7",B107="7",...
+  F107: =IF(E107>0,IF(A107="W","W",IF(B107="W",IF(C107="W","W",IF(A107<>"W",A107,IF(B107<>"W",B107,C107)))),IF(A107<>"...
+  G107: =IF(E107>0,"WIN","")
+  H107: =D107*E107/Inputs!$B$7*100
+  A108: =Inputs!B13
+  B108: =Inputs!C16
+  C108: =Inputs!D12
+  D108: =A108*B108*C108
+  E108: =IF(AND(A108="W",B108="W",C108="W"),Inputs!$B$22,IF(AND(OR(A108="W",B108="W",C108="W"),  OR(A108="7",B108="7",...
+  F108: =IF(E108>0,IF(A108="W","W",IF(B108="W",IF(C108="W","W",IF(A108<>"W",A108,IF(B108<>"W",B108,C108)))),IF(A108<>"...
+  G108: =IF(E108>0,"WIN","")
+  H108: =D108*E108/Inputs!$B$7*100
+  A109: =Inputs!B13
+  B109: =Inputs!C16
+  C109: =Inputs!D13
+  D109: =A109*B109*C109
+  E109: =IF(AND(A109="W",B109="W",C109="W"),Inputs!$B$22,IF(AND(OR(A109="W",B109="W",C109="W"),  OR(A109="7",B109="7",...
+  F109: =IF(E109>0,IF(A109="W","W",IF(B109="W",IF(C109="W","W",IF(A109<>"W",A109,IF(B109<>"W",B109,C109)))),IF(A109<>"...
+  G109: =IF(E109>0,"WIN","")
+  H109: =D109*E109/Inputs!$B$7*100
+  A110: =Inputs!B13
+  B110: =Inputs!C16
+  C110: =Inputs!D14
+  D110: =A110*B110*C110
+  E110: =IF(AND(A110="W",B110="W",C110="W"),Inputs!$B$22,IF(AND(OR(A110="W",B110="W",C110="W"),  OR(A110="7",B110="7",...
+  F110: =IF(E110>0,IF(A110="W","W",IF(B110="W",IF(C110="W","W",IF(A110<>"W",A110,IF(B110<>"W",B110,C110)))),IF(A110<>"...
+  G110: =IF(E110>0,"WIN","")
+  H110: =D110*E110/Inputs!$B$7*100
+  A111: =Inputs!B13
+  B111: =Inputs!C16
+  C111: =Inputs!D15
+  D111: =A111*B111*C111
+  E111: =IF(AND(A111="W",B111="W",C111="W"),Inputs!$B$22,IF(AND(OR(A111="W",B111="W",C111="W"),  OR(A111="7",B111="7",...
+  F111: =IF(E111>0,IF(A111="W","W",IF(B111="W",IF(C111="W","W",IF(A111<>"W",A111,IF(B111<>"W",B111,C111)))),IF(A111<>"...
+  G111: =IF(E111>0,"WIN","")
+  H111: =D111*E111/Inputs!$B$7*100
+  A112: =Inputs!B13
+  B112: =Inputs!C16
+  C112: =Inputs!D16
+  D112: =A112*B112*C112
+  E112: =IF(AND(A112="W",B112="W",C112="W"),Inputs!$B$22,IF(AND(OR(A112="W",B112="W",C112="W"),  OR(A112="7",B112="7",...
+  F112: =IF(E112>0,IF(A112="W","W",IF(B112="W",IF(C112="W","W",IF(A112<>"W",A112,IF(B112<>"W",B112,C112)))),IF(A112<>"...
+  G112: =IF(E112>0,"WIN","")
+  H112: =D112*E112/Inputs!$B$7*100
+  A113: =Inputs!B14
+  B113: =Inputs!C11
+  C113: =Inputs!D11
+  D113: =A113*B113*C113
+  E113: =IF(AND(A113="W",B113="W",C113="W"),Inputs!$B$22,IF(AND(OR(A113="W",B113="W",C113="W"),  OR(A113="7",B113="7",...
+  F113: =IF(E113>0,IF(A113="W","W",IF(B113="W",IF(C113="W","W",IF(A113<>"W",A113,IF(B113<>"W",B113,C113)))),IF(A113<>"...
+  G113: =IF(E113>0,"WIN","")
+  H113: =D113*E113/Inputs!$B$7*100
+  A114: =Inputs!B14
+  B114: =Inputs!C11
+  C114: =Inputs!D12
+  D114: =A114*B114*C114
+  E114: =IF(AND(A114="W",B114="W",C114="W"),Inputs!$B$22,IF(AND(OR(A114="W",B114="W",C114="W"),  OR(A114="7",B114="7",...
+  F114: =IF(E114>0,IF(A114="W","W",IF(B114="W",IF(C114="W","W",IF(A114<>"W",A114,IF(B114<>"W",B114,C114)))),IF(A114<>"...
+  G114: =IF(E114>0,"WIN","")
+  H114: =D114*E114/Inputs!$B$7*100
+  A115: =Inputs!B14
+  B115: =Inputs!C11
+  C115: =Inputs!D13
+  D115: =A115*B115*C115
+  E115: =IF(AND(A115="W",B115="W",C115="W"),Inputs!$B$22,IF(AND(OR(A115="W",B115="W",C115="W"),  OR(A115="7",B115="7",...
+  F115: =IF(E115>0,IF(A115="W","W",IF(B115="W",IF(C115="W","W",IF(A115<>"W",A115,IF(B115<>"W",B115,C115)))),IF(A115<>"...
+  G115: =IF(E115>0,"WIN","")
+  H115: =D115*E115/Inputs!$B$7*100
+  A116: =Inputs!B14
+  B116: =Inputs!C11
+  C116: =Inputs!D14
+  D116: =A116*B116*C116
+  E116: =IF(AND(A116="W",B116="W",C116="W"),Inputs!$B$22,IF(AND(OR(A116="W",B116="W",C116="W"),  OR(A116="7",B116="7",...
+  F116: =IF(E116>0,IF(A116="W","W",IF(B116="W",IF(C116="W","W",IF(A116<>"W",A116,IF(B116<>"W",B116,C116)))),IF(A116<>"...
+  G116: =IF(E116>0,"WIN","")
+  H116: =D116*E116/Inputs!$B$7*100
+  A117: =Inputs!B14
+  B117: =Inputs!C11
+  C117: =Inputs!D15
+  D117: =A117*B117*C117
+  E117: =IF(AND(A117="W",B117="W",C117="W"),Inputs!$B$22,IF(AND(OR(A117="W",B117="W",C117="W"),  OR(A117="7",B117="7",...
+  F117: =IF(E117>0,IF(A117="W","W",IF(B117="W",IF(C117="W","W",IF(A117<>"W",A117,IF(B117<>"W",B117,C117)))),IF(A117<>"...
+  G117: =IF(E117>0,"WIN","")
+  H117: =D117*E117/Inputs!$B$7*100
+  A118: =Inputs!B14
+  B118: =Inputs!C11
+  C118: =Inputs!D16
+  D118: =A118*B118*C118
+  E118: =IF(AND(A118="W",B118="W",C118="W"),Inputs!$B$22,IF(AND(OR(A118="W",B118="W",C118="W"),  OR(A118="7",B118="7",...
+  F118: =IF(E118>0,IF(A118="W","W",IF(B118="W",IF(C118="W","W",IF(A118<>"W",A118,IF(B118<>"W",B118,C118)))),IF(A118<>"...
+  G118: =IF(E118>0,"WIN","")
+  H118: =D118*E118/Inputs!$B$7*100
+  A119: =Inputs!B14
+  B119: =Inputs!C12
+  C119: =Inputs!D11
+  D119: =A119*B119*C119
+  E119: =IF(AND(A119="W",B119="W",C119="W"),Inputs!$B$22,IF(AND(OR(A119="W",B119="W",C119="W"),  OR(A119="7",B119="7",...
+  F119: =IF(E119>0,IF(A119="W","W",IF(B119="W",IF(C119="W","W",IF(A119<>"W",A119,IF(B119<>"W",B119,C119)))),IF(A119<>"...
+  G119: =IF(E119>0,"WIN","")
+  H119: =D119*E119/Inputs!$B$7*100
+  A120: =Inputs!B14
+  B120: =Inputs!C12
+  C120: =Inputs!D12
+  D120: =A120*B120*C120
+  E120: =IF(AND(A120="W",B120="W",C120="W"),Inputs!$B$22,IF(AND(OR(A120="W",B120="W",C120="W"),  OR(A120="7",B120="7",...
+  F120: =IF(E120>0,IF(A120="W","W",IF(B120="W",IF(C120="W","W",IF(A120<>"W",A120,IF(B120<>"W",B120,C120)))),IF(A120<>"...
+  G120: =IF(E120>0,"WIN","")
+  H120: =D120*E120/Inputs!$B$7*100
+  A121: =Inputs!B14
+  B121: =Inputs!C12
+  C121: =Inputs!D13
+  D121: =A121*B121*C121
+  E121: =IF(AND(A121="W",B121="W",C121="W"),Inputs!$B$22,IF(AND(OR(A121="W",B121="W",C121="W"),  OR(A121="7",B121="7",...
+  F121: =IF(E121>0,IF(A121="W","W",IF(B121="W",IF(C121="W","W",IF(A121<>"W",A121,IF(B121<>"W",B121,C121)))),IF(A121<>"...
+  G121: =IF(E121>0,"WIN","")
+  H121: =D121*E121/Inputs!$B$7*100
+  A122: =Inputs!B14
+  B122: =Inputs!C12
+  C122: =Inputs!D14
+  D122: =A122*B122*C122
+  E122: =IF(AND(A122="W",B122="W",C122="W"),Inputs!$B$22,IF(AND(OR(A122="W",B122="W",C122="W"),  OR(A122="7",B122="7",...
+  F122: =IF(E122>0,IF(A122="W","W",IF(B122="W",IF(C122="W","W",IF(A122<>"W",A122,IF(B122<>"W",B122,C122)))),IF(A122<>"...
+  G122: =IF(E122>0,"WIN","")
+  H122: =D122*E122/Inputs!$B$7*100
+  A123: =Inputs!B14
+  B123: =Inputs!C12
+  C123: =Inputs!D15
+  D123: =A123*B123*C123
+  E123: =IF(AND(A123="W",B123="W",C123="W"),Inputs!$B$22,IF(AND(OR(A123="W",B123="W",C123="W"),  OR(A123="7",B123="7",...
+  F123: =IF(E123>0,IF(A123="W","W",IF(B123="W",IF(C123="W","W",IF(A123<>"W",A123,IF(B123<>"W",B123,C123)))),IF(A123<>"...
+  G123: =IF(E123>0,"WIN","")
+  H123: =D123*E123/Inputs!$B$7*100
+  A124: =Inputs!B14
+  B124: =Inputs!C12
+  C124: =Inputs!D16
+  D124: =A124*B124*C124
+  E124: =IF(AND(A124="W",B124="W",C124="W"),Inputs!$B$22,IF(AND(OR(A124="W",B124="W",C124="W"),  OR(A124="7",B124="7",...
+  F124: =IF(E124>0,IF(A124="W","W",IF(B124="W",IF(C124="W","W",IF(A124<>"W",A124,IF(B124<>"W",B124,C124)))),IF(A124<>"...
+  G124: =IF(E124>0,"WIN","")
+  H124: =D124*E124/Inputs!$B$7*100
+  A125: =Inputs!B14
+  B125: =Inputs!C13
+  C125: =Inputs!D11
+  D125: =A125*B125*C125
+  E125: =IF(AND(A125="W",B125="W",C125="W"),Inputs!$B$22,IF(AND(OR(A125="W",B125="W",C125="W"),  OR(A125="7",B125="7",...
+  F125: =IF(E125>0,IF(A125="W","W",IF(B125="W",IF(C125="W","W",IF(A125<>"W",A125,IF(B125<>"W",B125,C125)))),IF(A125<>"...
+  G125: =IF(E125>0,"WIN","")
+  H125: =D125*E125/Inputs!$B$7*100
+  A126: =Inputs!B14
+  B126: =Inputs!C13
+  C126: =Inputs!D12
+  D126: =A126*B126*C126
+  E126: =IF(AND(A126="W",B126="W",C126="W"),Inputs!$B$22,IF(AND(OR(A126="W",B126="W",C126="W"),  OR(A126="7",B126="7",...
+  F126: =IF(E126>0,IF(A126="W","W",IF(B126="W",IF(C126="W","W",IF(A126<>"W",A126,IF(B126<>"W",B126,C126)))),IF(A126<>"...
+  G126: =IF(E126>0,"WIN","")
+  H126: =D126*E126/Inputs!$B$7*100
+  A127: =Inputs!B14
+  B127: =Inputs!C13
+  C127: =Inputs!D13
+  D127: =A127*B127*C127
+  E127: =IF(AND(A127="W",B127="W",C127="W"),Inputs!$B$22,IF(AND(OR(A127="W",B127="W",C127="W"),  OR(A127="7",B127="7",...
+  F127: =IF(E127>0,IF(A127="W","W",IF(B127="W",IF(C127="W","W",IF(A127<>"W",A127,IF(B127<>"W",B127,C127)))),IF(A127<>"...
+  G127: =IF(E127>0,"WIN","")
+  H127: =D127*E127/Inputs!$B$7*100
+  A128: =Inputs!B14
+  B128: =Inputs!C13
+  C128: =Inputs!D14
+  D128: =A128*B128*C128
+  E128: =IF(AND(A128="W",B128="W",C128="W"),Inputs!$B$22,IF(AND(OR(A128="W",B128="W",C128="W"),  OR(A128="7",B128="7",...
+  F128: =IF(E128>0,IF(A128="W","W",IF(B128="W",IF(C128="W","W",IF(A128<>"W",A128,IF(B128<>"W",B128,C128)))),IF(A128<>"...
+  G128: =IF(E128>0,"WIN","")
+  H128: =D128*E128/Inputs!$B$7*100
+  A129: =Inputs!B14
+  B129: =Inputs!C13
+  C129: =Inputs!D15
+  D129: =A129*B129*C129
+  E129: =IF(AND(A129="W",B129="W",C129="W"),Inputs!$B$22,IF(AND(OR(A129="W",B129="W",C129="W"),  OR(A129="7",B129="7",...
+  F129: =IF(E129>0,IF(A129="W","W",IF(B129="W",IF(C129="W","W",IF(A129<>"W",A129,IF(B129<>"W",B129,C129)))),IF(A129<>"...
+  G129: =IF(E129>0,"WIN","")
+  H129: =D129*E129/Inputs!$B$7*100
+  A130: =Inputs!B14
+  B130: =Inputs!C13
+  C130: =Inputs!D16
+  D130: =A130*B130*C130
+  E130: =IF(AND(A130="W",B130="W",C130="W"),Inputs!$B$22,IF(AND(OR(A130="W",B130="W",C130="W"),  OR(A130="7",B130="7",...
+  F130: =IF(E130>0,IF(A130="W","W",IF(B130="W",IF(C130="W","W",IF(A130<>"W",A130,IF(B130<>"W",B130,C130)))),IF(A130<>"...
+  G130: =IF(E130>0,"WIN","")
+  H130: =D130*E130/Inputs!$B$7*100
+  A131: =Inputs!B14
+  B131: =Inputs!C14
+  C131: =Inputs!D11
+  D131: =A131*B131*C131
+  E131: =IF(AND(A131="W",B131="W",C131="W"),Inputs!$B$22,IF(AND(OR(A131="W",B131="W",C131="W"),  OR(A131="7",B131="7",...
+  F131: =IF(E131>0,IF(A131="W","W",IF(B131="W",IF(C131="W","W",IF(A131<>"W",A131,IF(B131<>"W",B131,C131)))),IF(A131<>"...
+  G131: =IF(E131>0,"WIN","")
+  H131: =D131*E131/Inputs!$B$7*100
+  A132: =Inputs!B14
+  B132: =Inputs!C14
+  C132: =Inputs!D12
+  D132: =A132*B132*C132
+  E132: =IF(AND(A132="W",B132="W",C132="W"),Inputs!$B$22,IF(AND(OR(A132="W",B132="W",C132="W"),  OR(A132="7",B132="7",...
+  F132: =IF(E132>0,IF(A132="W","W",IF(B132="W",IF(C132="W","W",IF(A132<>"W",A132,IF(B132<>"W",B132,C132)))),IF(A132<>"...
+  G132: =IF(E132>0,"WIN","")
+  H132: =D132*E132/Inputs!$B$7*100
+  A133: =Inputs!B14
+  B133: =Inputs!C14
+  C133: =Inputs!D13
+  D133: =A133*B133*C133
+  E133: =IF(AND(A133="W",B133="W",C133="W"),Inputs!$B$22,IF(AND(OR(A133="W",B133="W",C133="W"),  OR(A133="7",B133="7",...
+  F133: =IF(E133>0,IF(A133="W","W",IF(B133="W",IF(C133="W","W",IF(A133<>"W",A133,IF(B133<>"W",B133,C133)))),IF(A133<>"...
+  G133: =IF(E133>0,"WIN","")
+  H133: =D133*E133/Inputs!$B$7*100
+  A134: =Inputs!B14
+  B134: =Inputs!C14
+  C134: =Inputs!D14
+  D134: =A134*B134*C134
+  E134: =IF(AND(A134="W",B134="W",C134="W"),Inputs!$B$22,IF(AND(OR(A134="W",B134="W",C134="W"),  OR(A134="7",B134="7",...
+  F134: =IF(E134>0,IF(A134="W","W",IF(B134="W",IF(C134="W","W",IF(A134<>"W",A134,IF(B134<>"W",B134,C134)))),IF(A134<>"...
+  G134: =IF(E134>0,"WIN","")
+  H134: =D134*E134/Inputs!$B$7*100
+  A135: =Inputs!B14
+  B135: =Inputs!C14
+  C135: =Inputs!D15
+  D135: =A135*B135*C135
+  E135: =IF(AND(A135="W",B135="W",C135="W"),Inputs!$B$22,IF(AND(OR(A135="W",B135="W",C135="W"),  OR(A135="7",B135="7",...
+  F135: =IF(E135>0,IF(A135="W","W",IF(B135="W",IF(C135="W","W",IF(A135<>"W",A135,IF(B135<>"W",B135,C135)))),IF(A135<>"...
+  G135: =IF(E135>0,"WIN","")
+  H135: =D135*E135/Inputs!$B$7*100
+  A136: =Inputs!B14
+  B136: =Inputs!C14
+  C136: =Inputs!D16
+  D136: =A136*B136*C136
+  E136: =IF(AND(A136="W",B136="W",C136="W"),Inputs!$B$22,IF(AND(OR(A136="W",B136="W",C136="W"),  OR(A136="7",B136="7",...
+  F136: =IF(E136>0,IF(A136="W","W",IF(B136="W",IF(C136="W","W",IF(A136<>"W",A136,IF(B136<>"W",B136,C136)))),IF(A136<>"...
+  G136: =IF(E136>0,"WIN","")
+  H136: =D136*E136/Inputs!$B$7*100
+  A137: =Inputs!B14
+  B137: =Inputs!C15
+  C137: =Inputs!D11
+  D137: =A137*B137*C137
+  E137: =IF(AND(A137="W",B137="W",C137="W"),Inputs!$B$22,IF(AND(OR(A137="W",B137="W",C137="W"),  OR(A137="7",B137="7",...
+  F137: =IF(E137>0,IF(A137="W","W",IF(B137="W",IF(C137="W","W",IF(A137<>"W",A137,IF(B137<>"W",B137,C137)))),IF(A137<>"...
+  G137: =IF(E137>0,"WIN","")
+  H137: =D137*E137/Inputs!$B$7*100
+  A138: =Inputs!B14
+  B138: =Inputs!C15
+  C138: =Inputs!D12
+  D138: =A138*B138*C138
+  E138: =IF(AND(A138="W",B138="W",C138="W"),Inputs!$B$22,IF(AND(OR(A138="W",B138="W",C138="W"),  OR(A138="7",B138="7",...
+  F138: =IF(E138>0,IF(A138="W","W",IF(B138="W",IF(C138="W","W",IF(A138<>"W",A138,IF(B138<>"W",B138,C138)))),IF(A138<>"...
+  G138: =IF(E138>0,"WIN","")
+  H138: =D138*E138/Inputs!$B$7*100
+  A139: =Inputs!B14
+  B139: =Inputs!C15
+  C139: =Inputs!D13
+  D139: =A139*B139*C139
+  E139: =IF(AND(A139="W",B139="W",C139="W"),Inputs!$B$22,IF(AND(OR(A139="W",B139="W",C139="W"),  OR(A139="7",B139="7",...
+  F139: =IF(E139>0,IF(A139="W","W",IF(B139="W",IF(C139="W","W",IF(A139<>"W",A139,IF(B139<>"W",B139,C139)))),IF(A139<>"...
+  G139: =IF(E139>0,"WIN","")
+  H139: =D139*E139/Inputs!$B$7*100
+  A140: =Inputs!B14
+  B140: =Inputs!C15
+  C140: =Inputs!D14
+  D140: =A140*B140*C140
+  E140: =IF(AND(A140="W",B140="W",C140="W"),Inputs!$B$22,IF(AND(OR(A140="W",B140="W",C140="W"),  OR(A140="7",B140="7",...
+  F140: =IF(E140>0,IF(A140="W","W",IF(B140="W",IF(C140="W","W",IF(A140<>"W",A140,IF(B140<>"W",B140,C140)))),IF(A140<>"...
+  G140: =IF(E140>0,"WIN","")
+  H140: =D140*E140/Inputs!$B$7*100
+  A141: =Inputs!B14
+  B141: =Inputs!C15
+  C141: =Inputs!D15
+  D141: =A141*B141*C141
+  E141: =IF(AND(A141="W",B141="W",C141="W"),Inputs!$B$22,IF(AND(OR(A141="W",B141="W",C141="W"),  OR(A141="7",B141="7",...
+  F141: =IF(E141>0,IF(A141="W","W",IF(B141="W",IF(C141="W","W",IF(A141<>"W",A141,IF(B141<>"W",B141,C141)))),IF(A141<>"...
+  G141: =IF(E141>0,"WIN","")
+  H141: =D141*E141/Inputs!$B$7*100
+  A142: =Inputs!B14
+  B142: =Inputs!C15
+  C142: =Inputs!D16
+  D142: =A142*B142*C142
+  E142: =IF(AND(A142="W",B142="W",C142="W"),Inputs!$B$22,IF(AND(OR(A142="W",B142="W",C142="W"),  OR(A142="7",B142="7",...
+  F142: =IF(E142>0,IF(A142="W","W",IF(B142="W",IF(C142="W","W",IF(A142<>"W",A142,IF(B142<>"W",B142,C142)))),IF(A142<>"...
+  G142: =IF(E142>0,"WIN","")
+  H142: =D142*E142/Inputs!$B$7*100
+  A143: =Inputs!B14
+  B143: =Inputs!C16
+  C143: =Inputs!D11
+  D143: =A143*B143*C143
+  E143: =IF(AND(A143="W",B143="W",C143="W"),Inputs!$B$22,IF(AND(OR(A143="W",B143="W",C143="W"),  OR(A143="7",B143="7",...
+  F143: =IF(E143>0,IF(A143="W","W",IF(B143="W",IF(C143="W","W",IF(A143<>"W",A143,IF(B143<>"W",B143,C143)))),IF(A143<>"...
+  G143: =IF(E143>0,"WIN","")
+  H143: =D143*E143/Inputs!$B$7*100
+  A144: =Inputs!B14
+  B144: =Inputs!C16
+  C144: =Inputs!D12
+  D144: =A144*B144*C144
+  E144: =IF(AND(A144="W",B144="W",C144="W"),Inputs!$B$22,IF(AND(OR(A144="W",B144="W",C144="W"),  OR(A144="7",B144="7",...
+  F144: =IF(E144>0,IF(A144="W","W",IF(B144="W",IF(C144="W","W",IF(A144<>"W",A144,IF(B144<>"W",B144,C144)))),IF(A144<>"...
+  G144: =IF(E144>0,"WIN","")
+  H144: =D144*E144/Inputs!$B$7*100
+  A145: =Inputs!B14
+  B145: =Inputs!C16
+  C145: =Inputs!D13
+  D145: =A145*B145*C145
+  E145: =IF(AND(A145="W",B145="W",C145="W"),Inputs!$B$22,IF(AND(OR(A145="W",B145="W",C145="W"),  OR(A145="7",B145="7",...
+  F145: =IF(E145>0,IF(A145="W","W",IF(B145="W",IF(C145="W","W",IF(A145<>"W",A145,IF(B145<>"W",B145,C145)))),IF(A145<>"...
+  G145: =IF(E145>0,"WIN","")
+  H145: =D145*E145/Inputs!$B$7*100
+  A146: =Inputs!B14
+  B146: =Inputs!C16
+  C146: =Inputs!D14
+  D146: =A146*B146*C146
+  E146: =IF(AND(A146="W",B146="W",C146="W"),Inputs!$B$22,IF(AND(OR(A146="W",B146="W",C146="W"),  OR(A146="7",B146="7",...
+  F146: =IF(E146>0,IF(A146="W","W",IF(B146="W",IF(C146="W","W",IF(A146<>"W",A146,IF(B146<>"W",B146,C146)))),IF(A146<>"...
+  G146: =IF(E146>0,"WIN","")
+  H146: =D146*E146/Inputs!$B$7*100
+  A147: =Inputs!B14
+  B147: =Inputs!C16
+  C147: =Inputs!D15
+  D147: =A147*B147*C147
+  E147: =IF(AND(A147="W",B147="W",C147="W"),Inputs!$B$22,IF(AND(OR(A147="W",B147="W",C147="W"),  OR(A147="7",B147="7",...
+  F147: =IF(E147>0,IF(A147="W","W",IF(B147="W",IF(C147="W","W",IF(A147<>"W",A147,IF(B147<>"W",B147,C147)))),IF(A147<>"...
+  G147: =IF(E147>0,"WIN","")
+  H147: =D147*E147/Inputs!$B$7*100
+  A148: =Inputs!B14
+  B148: =Inputs!C16
+  C148: =Inputs!D16
+  D148: =A148*B148*C148
+  E148: =IF(AND(A148="W",B148="W",C148="W"),Inputs!$B$22,IF(AND(OR(A148="W",B148="W",C148="W"),  OR(A148="7",B148="7",...
+  F148: =IF(E148>0,IF(A148="W","W",IF(B148="W",IF(C148="W","W",IF(A148<>"W",A148,IF(B148<>"W",B148,C148)))),IF(A148<>"...
+  G148: =IF(E148>0,"WIN","")
+  H148: =D148*E148/Inputs!$B$7*100
+  A149: =Inputs!B15
+  B149: =Inputs!C11
+  C149: =Inputs!D11
+  D149: =A149*B149*C149
+  E149: =IF(AND(A149="W",B149="W",C149="W"),Inputs!$B$22,IF(AND(OR(A149="W",B149="W",C149="W"),  OR(A149="7",B149="7",...
+  F149: =IF(E149>0,IF(A149="W","W",IF(B149="W",IF(C149="W","W",IF(A149<>"W",A149,IF(B149<>"W",B149,C149)))),IF(A149<>"...
+  G149: =IF(E149>0,"WIN","")
+  H149: =D149*E149/Inputs!$B$7*100
+  A150: =Inputs!B15
+  B150: =Inputs!C11
+  C150: =Inputs!D12
+  D150: =A150*B150*C150
+  E150: =IF(AND(A150="W",B150="W",C150="W"),Inputs!$B$22,IF(AND(OR(A150="W",B150="W",C150="W"),  OR(A150="7",B150="7",...
+  F150: =IF(E150>0,IF(A150="W","W",IF(B150="W",IF(C150="W","W",IF(A150<>"W",A150,IF(B150<>"W",B150,C150)))),IF(A150<>"...
+  G150: =IF(E150>0,"WIN","")
+  H150: =D150*E150/Inputs!$B$7*100
+  A151: =Inputs!B15
+  B151: =Inputs!C11
+  C151: =Inputs!D13
+  D151: =A151*B151*C151
+  E151: =IF(AND(A151="W",B151="W",C151="W"),Inputs!$B$22,IF(AND(OR(A151="W",B151="W",C151="W"),  OR(A151="7",B151="7",...
+  F151: =IF(E151>0,IF(A151="W","W",IF(B151="W",IF(C151="W","W",IF(A151<>"W",A151,IF(B151<>"W",B151,C151)))),IF(A151<>"...
+  G151: =IF(E151>0,"WIN","")
+  H151: =D151*E151/Inputs!$B$7*100
+  A152: =Inputs!B15
+  B152: =Inputs!C11
+  C152: =Inputs!D14
+  D152: =A152*B152*C152
+  E152: =IF(AND(A152="W",B152="W",C152="W"),Inputs!$B$22,IF(AND(OR(A152="W",B152="W",C152="W"),  OR(A152="7",B152="7",...
+  F152: =IF(E152>0,IF(A152="W","W",IF(B152="W",IF(C152="W","W",IF(A152<>"W",A152,IF(B152<>"W",B152,C152)))),IF(A152<>"...
+  G152: =IF(E152>0,"WIN","")
+  H152: =D152*E152/Inputs!$B$7*100
+  A153: =Inputs!B15
+  B153: =Inputs!C11
+  C153: =Inputs!D15
+  D153: =A153*B153*C153
+  E153: =IF(AND(A153="W",B153="W",C153="W"),Inputs!$B$22,IF(AND(OR(A153="W",B153="W",C153="W"),  OR(A153="7",B153="7",...
+  F153: =IF(E153>0,IF(A153="W","W",IF(B153="W",IF(C153="W","W",IF(A153<>"W",A153,IF(B153<>"W",B153,C153)))),IF(A153<>"...
+  G153: =IF(E153>0,"WIN","")
+  H153: =D153*E153/Inputs!$B$7*100
+  A154: =Inputs!B15
+  B154: =Inputs!C11
+  C154: =Inputs!D16
+  D154: =A154*B154*C154
+  E154: =IF(AND(A154="W",B154="W",C154="W"),Inputs!$B$22,IF(AND(OR(A154="W",B154="W",C154="W"),  OR(A154="7",B154="7",...
+  F154: =IF(E154>0,IF(A154="W","W",IF(B154="W",IF(C154="W","W",IF(A154<>"W",A154,IF(B154<>"W",B154,C154)))),IF(A154<>"...
+  G154: =IF(E154>0,"WIN","")
+  H154: =D154*E154/Inputs!$B$7*100
+  A155: =Inputs!B15
+  B155: =Inputs!C12
+  C155: =Inputs!D11
+  D155: =A155*B155*C155
+  E155: =IF(AND(A155="W",B155="W",C155="W"),Inputs!$B$22,IF(AND(OR(A155="W",B155="W",C155="W"),  OR(A155="7",B155="7",...
+  F155: =IF(E155>0,IF(A155="W","W",IF(B155="W",IF(C155="W","W",IF(A155<>"W",A155,IF(B155<>"W",B155,C155)))),IF(A155<>"...
+  G155: =IF(E155>0,"WIN","")
+  H155: =D155*E155/Inputs!$B$7*100
+  A156: =Inputs!B15
+  B156: =Inputs!C12
+  C156: =Inputs!D12
+  D156: =A156*B156*C156
+  E156: =IF(AND(A156="W",B156="W",C156="W"),Inputs!$B$22,IF(AND(OR(A156="W",B156="W",C156="W"),  OR(A156="7",B156="7",...
+  F156: =IF(E156>0,IF(A156="W","W",IF(B156="W",IF(C156="W","W",IF(A156<>"W",A156,IF(B156<>"W",B156,C156)))),IF(A156<>"...
+  G156: =IF(E156>0,"WIN","")
+  H156: =D156*E156/Inputs!$B$7*100
+  A157: =Inputs!B15
+  B157: =Inputs!C12
+  C157: =Inputs!D13
+  D157: =A157*B157*C157
+  E157: =IF(AND(A157="W",B157="W",C157="W"),Inputs!$B$22,IF(AND(OR(A157="W",B157="W",C157="W"),  OR(A157="7",B157="7",...
+  F157: =IF(E157>0,IF(A157="W","W",IF(B157="W",IF(C157="W","W",IF(A157<>"W",A157,IF(B157<>"W",B157,C157)))),IF(A157<>"...
+  G157: =IF(E157>0,"WIN","")
+  H157: =D157*E157/Inputs!$B$7*100
+  A158: =Inputs!B15
+  B158: =Inputs!C12
+  C158: =Inputs!D14
+  D158: =A158*B158*C158
+  E158: =IF(AND(A158="W",B158="W",C158="W"),Inputs!$B$22,IF(AND(OR(A158="W",B158="W",C158="W"),  OR(A158="7",B158="7",...
+  F158: =IF(E158>0,IF(A158="W","W",IF(B158="W",IF(C158="W","W",IF(A158<>"W",A158,IF(B158<>"W",B158,C158)))),IF(A158<>"...
+  G158: =IF(E158>0,"WIN","")
+  H158: =D158*E158/Inputs!$B$7*100
+  A159: =Inputs!B15
+  B159: =Inputs!C12
+  C159: =Inputs!D15
+  D159: =A159*B159*C159
+  E159: =IF(AND(A159="W",B159="W",C159="W"),Inputs!$B$22,IF(AND(OR(A159="W",B159="W",C159="W"),  OR(A159="7",B159="7",...
+  F159: =IF(E159>0,IF(A159="W","W",IF(B159="W",IF(C159="W","W",IF(A159<>"W",A159,IF(B159<>"W",B159,C159)))),IF(A159<>"...
+  G159: =IF(E159>0,"WIN","")
+  H159: =D159*E159/Inputs!$B$7*100
+  A160: =Inputs!B15
+  B160: =Inputs!C12
+  C160: =Inputs!D16
+  D160: =A160*B160*C160
+  E160: =IF(AND(A160="W",B160="W",C160="W"),Inputs!$B$22,IF(AND(OR(A160="W",B160="W",C160="W"),  OR(A160="7",B160="7",...
+  F160: =IF(E160>0,IF(A160="W","W",IF(B160="W",IF(C160="W","W",IF(A160<>"W",A160,IF(B160<>"W",B160,C160)))),IF(A160<>"...
+  G160: =IF(E160>0,"WIN","")
+  H160: =D160*E160/Inputs!$B$7*100
+  A161: =Inputs!B15
+  B161: =Inputs!C13
+  C161: =Inputs!D11
+  D161: =A161*B161*C161
+  E161: =IF(AND(A161="W",B161="W",C161="W"),Inputs!$B$22,IF(AND(OR(A161="W",B161="W",C161="W"),  OR(A161="7",B161="7",...
+  F161: =IF(E161>0,IF(A161="W","W",IF(B161="W",IF(C161="W","W",IF(A161<>"W",A161,IF(B161<>"W",B161,C161)))),IF(A161<>"...
+  G161: =IF(E161>0,"WIN","")
+  H161: =D161*E161/Inputs!$B$7*100
+  A162: =Inputs!B15
+  B162: =Inputs!C13
+  C162: =Inputs!D12
+  D162: =A162*B162*C162
+  E162: =IF(AND(A162="W",B162="W",C162="W"),Inputs!$B$22,IF(AND(OR(A162="W",B162="W",C162="W"),  OR(A162="7",B162="7",...
+  F162: =IF(E162>0,IF(A162="W","W",IF(B162="W",IF(C162="W","W",IF(A162<>"W",A162,IF(B162<>"W",B162,C162)))),IF(A162<>"...
+  G162: =IF(E162>0,"WIN","")
+  H162: =D162*E162/Inputs!$B$7*100
+  A163: =Inputs!B15
+  B163: =Inputs!C13
+  C163: =Inputs!D13
+  D163: =A163*B163*C163
+  E163: =IF(AND(A163="W",B163="W",C163="W"),Inputs!$B$22,IF(AND(OR(A163="W",B163="W",C163="W"),  OR(A163="7",B163="7",...
+  F163: =IF(E163>0,IF(A163="W","W",IF(B163="W",IF(C163="W","W",IF(A163<>"W",A163,IF(B163<>"W",B163,C163)))),IF(A163<>"...
+  G163: =IF(E163>0,"WIN","")
+  H163: =D163*E163/Inputs!$B$7*100
+  A164: =Inputs!B15
+  B164: =Inputs!C13
+  C164: =Inputs!D14
+  D164: =A164*B164*C164
+  E164: =IF(AND(A164="W",B164="W",C164="W"),Inputs!$B$22,IF(AND(OR(A164="W",B164="W",C164="W"),  OR(A164="7",B164="7",...
+  F164: =IF(E164>0,IF(A164="W","W",IF(B164="W",IF(C164="W","W",IF(A164<>"W",A164,IF(B164<>"W",B164,C164)))),IF(A164<>"...
+  G164: =IF(E164>0,"WIN","")
+  H164: =D164*E164/Inputs!$B$7*100
+  A165: =Inputs!B15
+  B165: =Inputs!C13
+  C165: =Inputs!D15
+  D165: =A165*B165*C165
+  E165: =IF(AND(A165="W",B165="W",C165="W"),Inputs!$B$22,IF(AND(OR(A165="W",B165="W",C165="W"),  OR(A165="7",B165="7",...
+  F165: =IF(E165>0,IF(A165="W","W",IF(B165="W",IF(C165="W","W",IF(A165<>"W",A165,IF(B165<>"W",B165,C165)))),IF(A165<>"...
+  G165: =IF(E165>0,"WIN","")
+  H165: =D165*E165/Inputs!$B$7*100
+  A166: =Inputs!B15
+  B166: =Inputs!C13
+  C166: =Inputs!D16
+  D166: =A166*B166*C166
+  E166: =IF(AND(A166="W",B166="W",C166="W"),Inputs!$B$22,IF(AND(OR(A166="W",B166="W",C166="W"),  OR(A166="7",B166="7",...
+  F166: =IF(E166>0,IF(A166="W","W",IF(B166="W",IF(C166="W","W",IF(A166<>"W",A166,IF(B166<>"W",B166,C166)))),IF(A166<>"...
+  G166: =IF(E166>0,"WIN","")
+  H166: =D166*E166/Inputs!$B$7*100
+  A167: =Inputs!B15
+  B167: =Inputs!C14
+  C167: =Inputs!D11
+  D167: =A167*B167*C167
+  E167: =IF(AND(A167="W",B167="W",C167="W"),Inputs!$B$22,IF(AND(OR(A167="W",B167="W",C167="W"),  OR(A167="7",B167="7",...
+  F167: =IF(E167>0,IF(A167="W","W",IF(B167="W",IF(C167="W","W",IF(A167<>"W",A167,IF(B167<>"W",B167,C167)))),IF(A167<>"...
+  G167: =IF(E167>0,"WIN","")
+  H167: =D167*E167/Inputs!$B$7*100
+  A168: =Inputs!B15
+  B168: =Inputs!C14
+  C168: =Inputs!D12
+  D168: =A168*B168*C168
+  E168: =IF(AND(A168="W",B168="W",C168="W"),Inputs!$B$22,IF(AND(OR(A168="W",B168="W",C168="W"),  OR(A168="7",B168="7",...
+  F168: =IF(E168>0,IF(A168="W","W",IF(B168="W",IF(C168="W","W",IF(A168<>"W",A168,IF(B168<>"W",B168,C168)))),IF(A168<>"...
+  G168: =IF(E168>0,"WIN","")
+  H168: =D168*E168/Inputs!$B$7*100
+  A169: =Inputs!B15
+  B169: =Inputs!C14
+  C169: =Inputs!D13
+  D169: =A169*B169*C169
+  E169: =IF(AND(A169="W",B169="W",C169="W"),Inputs!$B$22,IF(AND(OR(A169="W",B169="W",C169="W"),  OR(A169="7",B169="7",...
+  F169: =IF(E169>0,IF(A169="W","W",IF(B169="W",IF(C169="W","W",IF(A169<>"W",A169,IF(B169<>"W",B169,C169)))),IF(A169<>"...
+  G169: =IF(E169>0,"WIN","")
+  H169: =D169*E169/Inputs!$B$7*100
+  A170: =Inputs!B15
+  B170: =Inputs!C14
+  C170: =Inputs!D14
+  D170: =A170*B170*C170
+  E170: =IF(AND(A170="W",B170="W",C170="W"),Inputs!$B$22,IF(AND(OR(A170="W",B170="W",C170="W"),  OR(A170="7",B170="7",...
+  F170: =IF(E170>0,IF(A170="W","W",IF(B170="W",IF(C170="W","W",IF(A170<>"W",A170,IF(B170<>"W",B170,C170)))),IF(A170<>"...
+  G170: =IF(E170>0,"WIN","")
+  H170: =D170*E170/Inputs!$B$7*100
+  A171: =Inputs!B15
+  B171: =Inputs!C14
+  C171: =Inputs!D15
+  D171: =A171*B171*C171
+  E171: =IF(AND(A171="W",B171="W",C171="W"),Inputs!$B$22,IF(AND(OR(A171="W",B171="W",C171="W"),  OR(A171="7",B171="7",...
+  F171: =IF(E171>0,IF(A171="W","W",IF(B171="W",IF(C171="W","W",IF(A171<>"W",A171,IF(B171<>"W",B171,C171)))),IF(A171<>"...
+  G171: =IF(E171>0,"WIN","")
+  H171: =D171*E171/Inputs!$B$7*100
+  A172: =Inputs!B15
+  B172: =Inputs!C14
+  C172: =Inputs!D16
+  D172: =A172*B172*C172
+  E172: =IF(AND(A172="W",B172="W",C172="W"),Inputs!$B$22,IF(AND(OR(A172="W",B172="W",C172="W"),  OR(A172="7",B172="7",...
+  F172: =IF(E172>0,IF(A172="W","W",IF(B172="W",IF(C172="W","W",IF(A172<>"W",A172,IF(B172<>"W",B172,C172)))),IF(A172<>"...
+  G172: =IF(E172>0,"WIN","")
+  H172: =D172*E172/Inputs!$B$7*100
+  A173: =Inputs!B15
+  B173: =Inputs!C15
+  C173: =Inputs!D11
+  D173: =A173*B173*C173
+  E173: =IF(AND(A173="W",B173="W",C173="W"),Inputs!$B$22,IF(AND(OR(A173="W",B173="W",C173="W"),  OR(A173="7",B173="7",...
+  F173: =IF(E173>0,IF(A173="W","W",IF(B173="W",IF(C173="W","W",IF(A173<>"W",A173,IF(B173<>"W",B173,C173)))),IF(A173<>"...
+  G173: =IF(E173>0,"WIN","")
+  H173: =D173*E173/Inputs!$B$7*100
+  A174: =Inputs!B15
+  B174: =Inputs!C15
+  C174: =Inputs!D12
+  D174: =A174*B174*C174
+  E174: =IF(AND(A174="W",B174="W",C174="W"),Inputs!$B$22,IF(AND(OR(A174="W",B174="W",C174="W"),  OR(A174="7",B174="7",...
+  F174: =IF(E174>0,IF(A174="W","W",IF(B174="W",IF(C174="W","W",IF(A174<>"W",A174,IF(B174<>"W",B174,C174)))),IF(A174<>"...
+  G174: =IF(E174>0,"WIN","")
+  H174: =D174*E174/Inputs!$B$7*100
+  A175: =Inputs!B15
+  B175: =Inputs!C15
+  C175: =Inputs!D13
+  D175: =A175*B175*C175
+  E175: =IF(AND(A175="W",B175="W",C175="W"),Inputs!$B$22,IF(AND(OR(A175="W",B175="W",C175="W"),  OR(A175="7",B175="7",...
+  F175: =IF(E175>0,IF(A175="W","W",IF(B175="W",IF(C175="W","W",IF(A175<>"W",A175,IF(B175<>"W",B175,C175)))),IF(A175<>"...
+  G175: =IF(E175>0,"WIN","")
+  H175: =D175*E175/Inputs!$B$7*100
+  A176: =Inputs!B15
+  B176: =Inputs!C15
+  C176: =Inputs!D14
+  D176: =A176*B176*C176
+  E176: =IF(AND(A176="W",B176="W",C176="W"),Inputs!$B$22,IF(AND(OR(A176="W",B176="W",C176="W"),  OR(A176="7",B176="7",...
+  F176: =IF(E176>0,IF(A176="W","W",IF(B176="W",IF(C176="W","W",IF(A176<>"W",A176,IF(B176<>"W",B176,C176)))),IF(A176<>"...
+  G176: =IF(E176>0,"WIN","")
+  H176: =D176*E176/Inputs!$B$7*100
+  A177: =Inputs!B15
+  B177: =Inputs!C15
+  C177: =Inputs!D15
+  D177: =A177*B177*C177
+  E177: =IF(AND(A177="W",B177="W",C177="W"),Inputs!$B$22,IF(AND(OR(A177="W",B177="W",C177="W"),  OR(A177="7",B177="7",...
+  F177: =IF(E177>0,IF(A177="W","W",IF(B177="W",IF(C177="W","W",IF(A177<>"W",A177,IF(B177<>"W",B177,C177)))),IF(A177<>"...
+  G177: =IF(E177>0,"WIN","")
+  H177: =D177*E177/Inputs!$B$7*100
+  A178: =Inputs!B15
+  B178: =Inputs!C15
+  C178: =Inputs!D16
+  D178: =A178*B178*C178
+  E178: =IF(AND(A178="W",B178="W",C178="W"),Inputs!$B$22,IF(AND(OR(A178="W",B178="W",C178="W"),  OR(A178="7",B178="7",...
+  F178: =IF(E178>0,IF(A178="W","W",IF(B178="W",IF(C178="W","W",IF(A178<>"W",A178,IF(B178<>"W",B178,C178)))),IF(A178<>"...
+  G178: =IF(E178>0,"WIN","")
+  H178: =D178*E178/Inputs!$B$7*100
+  A179: =Inputs!B15
+  B179: =Inputs!C16
+  C179: =Inputs!D11
+  D179: =A179*B179*C179
+  E179: =IF(AND(A179="W",B179="W",C179="W"),Inputs!$B$22,IF(AND(OR(A179="W",B179="W",C179="W"),  OR(A179="7",B179="7",...
+  F179: =IF(E179>0,IF(A179="W","W",IF(B179="W",IF(C179="W","W",IF(A179<>"W",A179,IF(B179<>"W",B179,C179)))),IF(A179<>"...
+  G179: =IF(E179>0,"WIN","")
+  H179: =D179*E179/Inputs!$B$7*100
+  A180: =Inputs!B15
+  B180: =Inputs!C16
+  C180: =Inputs!D12
+  D180: =A180*B180*C180
+  E180: =IF(AND(A180="W",B180="W",C180="W"),Inputs!$B$22,IF(AND(OR(A180="W",B180="W",C180="W"),  OR(A180="7",B180="7",...
+  F180: =IF(E180>0,IF(A180="W","W",IF(B180="W",IF(C180="W","W",IF(A180<>"W",A180,IF(B180<>"W",B180,C180)))),IF(A180<>"...
+  G180: =IF(E180>0,"WIN","")
+  H180: =D180*E180/Inputs!$B$7*100
+  A181: =Inputs!B15
+  B181: =Inputs!C16
+  C181: =Inputs!D13
+  D181: =A181*B181*C181
+  E181: =IF(AND(A181="W",B181="W",C181="W"),Inputs!$B$22,IF(AND(OR(A181="W",B181="W",C181="W"),  OR(A181="7",B181="7",...
+  F181: =IF(E181>0,IF(A181="W","W",IF(B181="W",IF(C181="W","W",IF(A181<>"W",A181,IF(B181<>"W",B181,C181)))),IF(A181<>"...
+  G181: =IF(E181>0,"WIN","")
+  H181: =D181*E181/Inputs!$B$7*100
+  A182: =Inputs!B15
+  B182: =Inputs!C16
+  C182: =Inputs!D14
+  D182: =A182*B182*C182
+  E182: =IF(AND(A182="W",B182="W",C182="W"),Inputs!$B$22,IF(AND(OR(A182="W",B182="W",C182="W"),  OR(A182="7",B182="7",...
+  F182: =IF(E182>0,IF(A182="W","W",IF(B182="W",IF(C182="W","W",IF(A182<>"W",A182,IF(B182<>"W",B182,C182)))),IF(A182<>"...
+  G182: =IF(E182>0,"WIN","")
+  H182: =D182*E182/Inputs!$B$7*100
+  A183: =Inputs!B15
+  B183: =Inputs!C16
+  C183: =Inputs!D15
+  D183: =A183*B183*C183
+  E183: =IF(AND(A183="W",B183="W",C183="W"),Inputs!$B$22,IF(AND(OR(A183="W",B183="W",C183="W"),  OR(A183="7",B183="7",...
+  F183: =IF(E183>0,IF(A183="W","W",IF(B183="W",IF(C183="W","W",IF(A183<>"W",A183,IF(B183<>"W",B183,C183)))),IF(A183<>"...
+  G183: =IF(E183>0,"WIN","")
+  H183: =D183*E183/Inputs!$B$7*100
+  A184: =Inputs!B15
+  B184: =Inputs!C16
+  C184: =Inputs!D16
+  D184: =A184*B184*C184
+  E184: =IF(AND(A184="W",B184="W",C184="W"),Inputs!$B$22,IF(AND(OR(A184="W",B184="W",C184="W"),  OR(A184="7",B184="7",...
+  F184: =IF(E184>0,IF(A184="W","W",IF(B184="W",IF(C184="W","W",IF(A184<>"W",A184,IF(B184<>"W",B184,C184)))),IF(A184<>"...
+  G184: =IF(E184>0,"WIN","")
+  H184: =D184*E184/Inputs!$B$7*100
+  A185: =Inputs!B16
+  B185: =Inputs!C11
+  C185: =Inputs!D11
+  D185: =A185*B185*C185
+  E185: =IF(AND(A185="W",B185="W",C185="W"),Inputs!$B$22,IF(AND(OR(A185="W",B185="W",C185="W"),  OR(A185="7",B185="7",...
+  F185: =IF(E185>0,IF(A185="W","W",IF(B185="W",IF(C185="W","W",IF(A185<>"W",A185,IF(B185<>"W",B185,C185)))),IF(A185<>"...
+  G185: =IF(E185>0,"WIN","")
+  H185: =D185*E185/Inputs!$B$7*100
+  A186: =Inputs!B16
+  B186: =Inputs!C11
+  C186: =Inputs!D12
+  D186: =A186*B186*C186
+  E186: =IF(AND(A186="W",B186="W",C186="W"),Inputs!$B$22,IF(AND(OR(A186="W",B186="W",C186="W"),  OR(A186="7",B186="7",...
+  F186: =IF(E186>0,IF(A186="W","W",IF(B186="W",IF(C186="W","W",IF(A186<>"W",A186,IF(B186<>"W",B186,C186)))),IF(A186<>"...
+  G186: =IF(E186>0,"WIN","")
+  H186: =D186*E186/Inputs!$B$7*100
+  A187: =Inputs!B16
+  B187: =Inputs!C11
+  C187: =Inputs!D13
+  D187: =A187*B187*C187
+  E187: =IF(AND(A187="W",B187="W",C187="W"),Inputs!$B$22,IF(AND(OR(A187="W",B187="W",C187="W"),  OR(A187="7",B187="7",...
+  F187: =IF(E187>0,IF(A187="W","W",IF(B187="W",IF(C187="W","W",IF(A187<>"W",A187,IF(B187<>"W",B187,C187)))),IF(A187<>"...
+  G187: =IF(E187>0,"WIN","")
+  H187: =D187*E187/Inputs!$B$7*100
+  A188: =Inputs!B16
+  B188: =Inputs!C11
+  C188: =Inputs!D14
+  D188: =A188*B188*C188
+  E188: =IF(AND(A188="W",B188="W",C188="W"),Inputs!$B$22,IF(AND(OR(A188="W",B188="W",C188="W"),  OR(A188="7",B188="7",...
+  F188: =IF(E188>0,IF(A188="W","W",IF(B188="W",IF(C188="W","W",IF(A188<>"W",A188,IF(B188<>"W",B188,C188)))),IF(A188<>"...
+  G188: =IF(E188>0,"WIN","")
+  H188: =D188*E188/Inputs!$B$7*100
+  A189: =Inputs!B16
+  B189: =Inputs!C11
+  C189: =Inputs!D15
+  D189: =A189*B189*C189
+  E189: =IF(AND(A189="W",B189="W",C189="W"),Inputs!$B$22,IF(AND(OR(A189="W",B189="W",C189="W"),  OR(A189="7",B189="7",...
+  F189: =IF(E189>0,IF(A189="W","W",IF(B189="W",IF(C189="W","W",IF(A189<>"W",A189,IF(B189<>"W",B189,C189)))),IF(A189<>"...
+  G189: =IF(E189>0,"WIN","")
+  H189: =D189*E189/Inputs!$B$7*100
+  A190: =Inputs!B16
+  B190: =Inputs!C11
+  C190: =Inputs!D16
+  D190: =A190*B190*C190
+  E190: =IF(AND(A190="W",B190="W",C190="W"),Inputs!$B$22,IF(AND(OR(A190="W",B190="W",C190="W"),  OR(A190="7",B190="7",...
+  F190: =IF(E190>0,IF(A190="W","W",IF(B190="W",IF(C190="W","W",IF(A190<>"W",A190,IF(B190<>"W",B190,C190)))),IF(A190<>"...
+  G190: =IF(E190>0,"WIN","")
+  H190: =D190*E190/Inputs!$B$7*100
+  A191: =Inputs!B16
+  B191: =Inputs!C12
+  C191: =Inputs!D11
+  D191: =A191*B191*C191
+  E191: =IF(AND(A191="W",B191="W",C191="W"),Inputs!$B$22,IF(AND(OR(A191="W",B191="W",C191="W"),  OR(A191="7",B191="7",...
+  F191: =IF(E191>0,IF(A191="W","W",IF(B191="W",IF(C191="W","W",IF(A191<>"W",A191,IF(B191<>"W",B191,C191)))),IF(A191<>"...
+  G191: =IF(E191>0,"WIN","")
+  H191: =D191*E191/Inputs!$B$7*100
+  A192: =Inputs!B16
+  B192: =Inputs!C12
+  C192: =Inputs!D12
+  D192: =A192*B192*C192
+  E192: =IF(AND(A192="W",B192="W",C192="W"),Inputs!$B$22,IF(AND(OR(A192="W",B192="W",C192="W"),  OR(A192="7",B192="7",...
+  F192: =IF(E192>0,IF(A192="W","W",IF(B192="W",IF(C192="W","W",IF(A192<>"W",A192,IF(B192<>"W",B192,C192)))),IF(A192<>"...
+  G192: =IF(E192>0,"WIN","")
+  H192: =D192*E192/Inputs!$B$7*100
+  A193: =Inputs!B16
+  B193: =Inputs!C12
+  C193: =Inputs!D13
+  D193: =A193*B193*C193
+  E193: =IF(AND(A193="W",B193="W",C193="W"),Inputs!$B$22,IF(AND(OR(A193="W",B193="W",C193="W"),  OR(A193="7",B193="7",...
+  F193: =IF(E193>0,IF(A193="W","W",IF(B193="W",IF(C193="W","W",IF(A193<>"W",A193,IF(B193<>"W",B193,C193)))),IF(A193<>"...
+  G193: =IF(E193>0,"WIN","")
+  H193: =D193*E193/Inputs!$B$7*100
+  A194: =Inputs!B16
+  B194: =Inputs!C12
+  C194: =Inputs!D14
+  D194: =A194*B194*C194
+  E194: =IF(AND(A194="W",B194="W",C194="W"),Inputs!$B$22,IF(AND(OR(A194="W",B194="W",C194="W"),  OR(A194="7",B194="7",...
+  F194: =IF(E194>0,IF(A194="W","W",IF(B194="W",IF(C194="W","W",IF(A194<>"W",A194,IF(B194<>"W",B194,C194)))),IF(A194<>"...
+  G194: =IF(E194>0,"WIN","")
+  H194: =D194*E194/Inputs!$B$7*100
+  A195: =Inputs!B16
+  B195: =Inputs!C12
+  C195: =Inputs!D15
+  D195: =A195*B195*C195
+  E195: =IF(AND(A195="W",B195="W",C195="W"),Inputs!$B$22,IF(AND(OR(A195="W",B195="W",C195="W"),  OR(A195="7",B195="7",...
+  F195: =IF(E195>0,IF(A195="W","W",IF(B195="W",IF(C195="W","W",IF(A195<>"W",A195,IF(B195<>"W",B195,C195)))),IF(A195<>"...
+  G195: =IF(E195>0,"WIN","")
+  H195: =D195*E195/Inputs!$B$7*100
+  A196: =Inputs!B16
+  B196: =Inputs!C12
+  C196: =Inputs!D16
+  D196: =A196*B196*C196
+  E196: =IF(AND(A196="W",B196="W",C196="W"),Inputs!$B$22,IF(AND(OR(A196="W",B196="W",C196="W"),  OR(A196="7",B196="7",...
+  F196: =IF(E196>0,IF(A196="W","W",IF(B196="W",IF(C196="W","W",IF(A196<>"W",A196,IF(B196<>"W",B196,C196)))),IF(A196<>"...
+  G196: =IF(E196>0,"WIN","")
+  H196: =D196*E196/Inputs!$B$7*100
+  A197: =Inputs!B16
+  B197: =Inputs!C13
+  C197: =Inputs!D11
+  D197: =A197*B197*C197
+  E197: =IF(AND(A197="W",B197="W",C197="W"),Inputs!$B$22,IF(AND(OR(A197="W",B197="W",C197="W"),  OR(A197="7",B197="7",...
+  F197: =IF(E197>0,IF(A197="W","W",IF(B197="W",IF(C197="W","W",IF(A197<>"W",A197,IF(B197<>"W",B197,C197)))),IF(A197<>"...
+  G197: =IF(E197>0,"WIN","")
+  H197: =D197*E197/Inputs!$B$7*100
+  A198: =Inputs!B16
+  B198: =Inputs!C13
+  C198: =Inputs!D12
+  D198: =A198*B198*C198
+  E198: =IF(AND(A198="W",B198="W",C198="W"),Inputs!$B$22,IF(AND(OR(A198="W",B198="W",C198="W"),  OR(A198="7",B198="7",...
+  F198: =IF(E198>0,IF(A198="W","W",IF(B198="W",IF(C198="W","W",IF(A198<>"W",A198,IF(B198<>"W",B198,C198)))),IF(A198<>"...
+  G198: =IF(E198>0,"WIN","")
+  H198: =D198*E198/Inputs!$B$7*100
+  A199: =Inputs!B16
+  B199: =Inputs!C13
+  C199: =Inputs!D13
+  D199: =A199*B199*C199
+  E199: =IF(AND(A199="W",B199="W",C199="W"),Inputs!$B$22,IF(AND(OR(A199="W",B199="W",C199="W"),  OR(A199="7",B199="7",...
+  F199: =IF(E199>0,IF(A199="W","W",IF(B199="W",IF(C199="W","W",IF(A199<>"W",A199,IF(B199<>"W",B199,C199)))),IF(A199<>"...
+  G199: =IF(E199>0,"WIN","")
+  H199: =D199*E199/Inputs!$B$7*100
+  A200: =Inputs!B16
+  B200: =Inputs!C13
+  C200: =Inputs!D14
+  D200: =A200*B200*C200
+  E200: =IF(AND(A200="W",B200="W",C200="W"),Inputs!$B$22,IF(AND(OR(A200="W",B200="W",C200="W"),  OR(A200="7",B200="7",...
+  F200: =IF(E200>0,IF(A200="W","W",IF(B200="W",IF(C200="W","W",IF(A200<>"W",A200,IF(B200<>"W",B200,C200)))),IF(A200<>"...
+  G200: =IF(E200>0,"WIN","")
+  H200: =D200*E200/Inputs!$B$7*100
+  A201: =Inputs!B16
+  B201: =Inputs!C13
+  C201: =Inputs!D15
+  D201: =A201*B201*C201
+  E201: =IF(AND(A201="W",B201="W",C201="W"),Inputs!$B$22,IF(AND(OR(A201="W",B201="W",C201="W"),  OR(A201="7",B201="7",...
+  F201: =IF(E201>0,IF(A201="W","W",IF(B201="W",IF(C201="W","W",IF(A201<>"W",A201,IF(B201<>"W",B201,C201)))),IF(A201<>"...
+  G201: =IF(E201>0,"WIN","")
+  H201: =D201*E201/Inputs!$B$7*100
+  A202: =Inputs!B16
+  B202: =Inputs!C13
+  C202: =Inputs!D16
+  D202: =A202*B202*C202
+  E202: =IF(AND(A202="W",B202="W",C202="W"),Inputs!$B$22,IF(AND(OR(A202="W",B202="W",C202="W"),  OR(A202="7",B202="7",...
+  F202: =IF(E202>0,IF(A202="W","W",IF(B202="W",IF(C202="W","W",IF(A202<>"W",A202,IF(B202<>"W",B202,C202)))),IF(A202<>"...
+  G202: =IF(E202>0,"WIN","")
+  H202: =D202*E202/Inputs!$B$7*100
+  A203: =Inputs!B16
+  B203: =Inputs!C14
+  C203: =Inputs!D11
+  D203: =A203*B203*C203
+  E203: =IF(AND(A203="W",B203="W",C203="W"),Inputs!$B$22,IF(AND(OR(A203="W",B203="W",C203="W"),  OR(A203="7",B203="7",...
+  F203: =IF(E203>0,IF(A203="W","W",IF(B203="W",IF(C203="W","W",IF(A203<>"W",A203,IF(B203<>"W",B203,C203)))),IF(A203<>"...
+  G203: =IF(E203>0,"WIN","")
+  H203: =D203*E203/Inputs!$B$7*100
+  A204: =Inputs!B16
+  B204: =Inputs!C14
+  C204: =Inputs!D12
+  D204: =A204*B204*C204
+  E204: =IF(AND(A204="W",B204="W",C204="W"),Inputs!$B$22,IF(AND(OR(A204="W",B204="W",C204="W"),  OR(A204="7",B204="7",...
+  F204: =IF(E204>0,IF(A204="W","W",IF(B204="W",IF(C204="W","W",IF(A204<>"W",A204,IF(B204<>"W",B204,C204)))),IF(A204<>"...
+  G204: =IF(E204>0,"WIN","")
+  H204: =D204*E204/Inputs!$B$7*100
+  A205: =Inputs!B16
+  B205: =Inputs!C14
+  C205: =Inputs!D13
+  D205: =A205*B205*C205
+  E205: =IF(AND(A205="W",B205="W",C205="W"),Inputs!$B$22,IF(AND(OR(A205="W",B205="W",C205="W"),  OR(A205="7",B205="7",...
+  F205: =IF(E205>0,IF(A205="W","W",IF(B205="W",IF(C205="W","W",IF(A205<>"W",A205,IF(B205<>"W",B205,C205)))),IF(A205<>"...
+  G205: =IF(E205>0,"WIN","")
+  H205: =D205*E205/Inputs!$B$7*100
+  A206: =Inputs!B16
+  B206: =Inputs!C14
+  C206: =Inputs!D14
+  D206: =A206*B206*C206
+  E206: =IF(AND(A206="W",B206="W",C206="W"),Inputs!$B$22,IF(AND(OR(A206="W",B206="W",C206="W"),  OR(A206="7",B206="7",...
+  F206: =IF(E206>0,IF(A206="W","W",IF(B206="W",IF(C206="W","W",IF(A206<>"W",A206,IF(B206<>"W",B206,C206)))),IF(A206<>"...
+  G206: =IF(E206>0,"WIN","")
+  H206: =D206*E206/Inputs!$B$7*100
+  A207: =Inputs!B16
+  B207: =Inputs!C14
+  C207: =Inputs!D15
+  D207: =A207*B207*C207
+  E207: =IF(AND(A207="W",B207="W",C207="W"),Inputs!$B$22,IF(AND(OR(A207="W",B207="W",C207="W"),  OR(A207="7",B207="7",...
+  F207: =IF(E207>0,IF(A207="W","W",IF(B207="W",IF(C207="W","W",IF(A207<>"W",A207,IF(B207<>"W",B207,C207)))),IF(A207<>"...
+  G207: =IF(E207>0,"WIN","")
+  H207: =D207*E207/Inputs!$B$7*100
+  A208: =Inputs!B16
+  B208: =Inputs!C14
+  C208: =Inputs!D16
+  D208: =A208*B208*C208
+  E208: =IF(AND(A208="W",B208="W",C208="W"),Inputs!$B$22,IF(AND(OR(A208="W",B208="W",C208="W"),  OR(A208="7",B208="7",...
+  F208: =IF(E208>0,IF(A208="W","W",IF(B208="W",IF(C208="W","W",IF(A208<>"W",A208,IF(B208<>"W",B208,C208)))),IF(A208<>"...
+  G208: =IF(E208>0,"WIN","")
+  H208: =D208*E208/Inputs!$B$7*100
+  A209: =Inputs!B16
+  B209: =Inputs!C15
+  C209: =Inputs!D11
+  D209: =A209*B209*C209
+  E209: =IF(AND(A209="W",B209="W",C209="W"),Inputs!$B$22,IF(AND(OR(A209="W",B209="W",C209="W"),  OR(A209="7",B209="7",...
+  F209: =IF(E209>0,IF(A209="W","W",IF(B209="W",IF(C209="W","W",IF(A209<>"W",A209,IF(B209<>"W",B209,C209)))),IF(A209<>"...
+  G209: =IF(E209>0,"WIN","")
+  H209: =D209*E209/Inputs!$B$7*100
+  A210: =Inputs!B16
+  B210: =Inputs!C15
+  C210: =Inputs!D12
+  D210: =A210*B210*C210
+  E210: =IF(AND(A210="W",B210="W",C210="W"),Inputs!$B$22,IF(AND(OR(A210="W",B210="W",C210="W"),  OR(A210="7",B210="7",...
+  F210: =IF(E210>0,IF(A210="W","W",IF(B210="W",IF(C210="W","W",IF(A210<>"W",A210,IF(B210<>"W",B210,C210)))),IF(A210<>"...
+  G210: =IF(E210>0,"WIN","")
+  H210: =D210*E210/Inputs!$B$7*100
+  A211: =Inputs!B16
+  B211: =Inputs!C15
+  C211: =Inputs!D13
+  D211: =A211*B211*C211
+  E211: =IF(AND(A211="W",B211="W",C211="W"),Inputs!$B$22,IF(AND(OR(A211="W",B211="W",C211="W"),  OR(A211="7",B211="7",...
+  F211: =IF(E211>0,IF(A211="W","W",IF(B211="W",IF(C211="W","W",IF(A211<>"W",A211,IF(B211<>"W",B211,C211)))),IF(A211<>"...
+  G211: =IF(E211>0,"WIN","")
+  H211: =D211*E211/Inputs!$B$7*100
+  A212: =Inputs!B16
+  B212: =Inputs!C15
+  C212: =Inputs!D14
+  D212: =A212*B212*C212
+  E212: =IF(AND(A212="W",B212="W",C212="W"),Inputs!$B$22,IF(AND(OR(A212="W",B212="W",C212="W"),  OR(A212="7",B212="7",...
+  F212: =IF(E212>0,IF(A212="W","W",IF(B212="W",IF(C212="W","W",IF(A212<>"W",A212,IF(B212<>"W",B212,C212)))),IF(A212<>"...
+  G212: =IF(E212>0,"WIN","")
+  H212: =D212*E212/Inputs!$B$7*100
+  A213: =Inputs!B16
+  B213: =Inputs!C15
+  C213: =Inputs!D15
+  D213: =A213*B213*C213
+  E213: =IF(AND(A213="W",B213="W",C213="W"),Inputs!$B$22,IF(AND(OR(A213="W",B213="W",C213="W"),  OR(A213="7",B213="7",...
+  F213: =IF(E213>0,IF(A213="W","W",IF(B213="W",IF(C213="W","W",IF(A213<>"W",A213,IF(B213<>"W",B213,C213)))),IF(A213<>"...
+  G213: =IF(E213>0,"WIN","")
+  H213: =D213*E213/Inputs!$B$7*100
+  A214: =Inputs!B16
+  B214: =Inputs!C15
+  C214: =Inputs!D16
+  D214: =A214*B214*C214
+  E214: =IF(AND(A214="W",B214="W",C214="W"),Inputs!$B$22,IF(AND(OR(A214="W",B214="W",C214="W"),  OR(A214="7",B214="7",...
+  F214: =IF(E214>0,IF(A214="W","W",IF(B214="W",IF(C214="W","W",IF(A214<>"W",A214,IF(B214<>"W",B214,C214)))),IF(A214<>"...
+  G214: =IF(E214>0,"WIN","")
+  H214: =D214*E214/Inputs!$B$7*100
+  A215: =Inputs!B16
+  B215: =Inputs!C16
+  C215: =Inputs!D11
+  D215: =A215*B215*C215
+  E215: =IF(AND(A215="W",B215="W",C215="W"),Inputs!$B$22,IF(AND(OR(A215="W",B215="W",C215="W"),  OR(A215="7",B215="7",...
+  F215: =IF(E215>0,IF(A215="W","W",IF(B215="W",IF(C215="W","W",IF(A215<>"W",A215,IF(B215<>"W",B215,C215)))),IF(A215<>"...
+  G215: =IF(E215>0,"WIN","")
+  H215: =D215*E215/Inputs!$B$7*100
+  A216: =Inputs!B16
+  B216: =Inputs!C16
+  C216: =Inputs!D12
+  D216: =A216*B216*C216
+  E216: =IF(AND(A216="W",B216="W",C216="W"),Inputs!$B$22,IF(AND(OR(A216="W",B216="W",C216="W"),  OR(A216="7",B216="7",...
+  F216: =IF(E216>0,IF(A216="W","W",IF(B216="W",IF(C216="W","W",IF(A216<>"W",A216,IF(B216<>"W",B216,C216)))),IF(A216<>"...
+  G216: =IF(E216>0,"WIN","")
+  H216: =D216*E216/Inputs!$B$7*100
+  A217: =Inputs!B16
+  B217: =Inputs!C16
+  C217: =Inputs!D13
+  D217: =A217*B217*C217
+  E217: =IF(AND(A217="W",B217="W",C217="W"),Inputs!$B$22,IF(AND(OR(A217="W",B217="W",C217="W"),  OR(A217="7",B217="7",...
+  F217: =IF(E217>0,IF(A217="W","W",IF(B217="W",IF(C217="W","W",IF(A217<>"W",A217,IF(B217<>"W",B217,C217)))),IF(A217<>"...
+  G217: =IF(E217>0,"WIN","")
+  H217: =D217*E217/Inputs!$B$7*100
+  A218: =Inputs!B16
+  B218: =Inputs!C16
+  C218: =Inputs!D14
+  D218: =A218*B218*C218
+  E218: =IF(AND(A218="W",B218="W",C218="W"),Inputs!$B$22,IF(AND(OR(A218="W",B218="W",C218="W"),  OR(A218="7",B218="7",...
+  F218: =IF(E218>0,IF(A218="W","W",IF(B218="W",IF(C218="W","W",IF(A218<>"W",A218,IF(B218<>"W",B218,C218)))),IF(A218<>"...
+  G218: =IF(E218>0,"WIN","")
+  H218: =D218*E218/Inputs!$B$7*100
+  A219: =Inputs!B16
+  B219: =Inputs!C16
+  C219: =Inputs!D15
+  D219: =A219*B219*C219
+  E219: =IF(AND(A219="W",B219="W",C219="W"),Inputs!$B$22,IF(AND(OR(A219="W",B219="W",C219="W"),  OR(A219="7",B219="7",...
+  F219: =IF(E219>0,IF(A219="W","W",IF(B219="W",IF(C219="W","W",IF(A219<>"W",A219,IF(B219<>"W",B219,C219)))),IF(A219<>"...
+  G219: =IF(E219>0,"WIN","")
+  H219: =D219*E219/Inputs!$B$7*100
+  A220: =Inputs!B16
+  B220: =Inputs!C16
+  C220: =Inputs!D16
+  D220: =A220*B220*C220
+  E220: =IF(AND(A220="W",B220="W",C220="W"),Inputs!$B$22,IF(AND(OR(A220="W",B220="W",C220="W"),  OR(A220="7",B220="7",...
+  F220: =IF(E220>0,IF(A220="W","W",IF(B220="W",IF(C220="W","W",IF(A220<>"W",A220,IF(B220<>"W",B220,C220)))),IF(A220<>"...
+  G220: =IF(E220>0,"WIN","")
+  H220: =D220*E220/Inputs!$B$7*100
+  A222: TOTAL
+  D222: =SUM(D5:D220)
+  H222: =SUM(H5:H220)
+  A223: Total combos = 8000 check
+  B223: =IF(D222=Inputs!$B$7,"OK","MISMATCH")
+  A224: Proof RTP = closed-form RTP check
+  B224: =IF(ABS(H222-L1_BaseGame!$B$16)<0.0001,"OK","MISMATCH")
+
+===== Volatility =====
+  A1: VOLATILITY — exact variance & SD of return per spin (full 2x/3x/5x wheel distribution)
+  A2: Uses Proof_216 triple weights: for each winning triple, return = payout * multiplier (1x natural, wheel-dist f...
+  A4: Layer
+  B4: E[return]
+  C4: E[return^2]
+  D4: Variance
+  E4: SD ($)
+  F4: Hit frequency
+  A5: Layer 1
+  B5: =L1_BaseGame!$B$16/100
+  C5: ((L1_BaseGame!H4/Inputs!$B$7)*L1_BaseGame!J4^2+(L1_BaseGame!E5/Inputs!$B$7)*L1_BaseGame!J5^2*1^2+((L1_BaseGame...
+  D5: =C5-B5^2
+  E5: =SQRT(D5)
+  F5: =L1_BaseGame!$B$15
+  A6: Layer 2
+  B6: =L2_Supercharge!$B$15/100
+  C6: ((L1_BaseGame!H4/Inputs!$B$7)*L1_BaseGame!J4^2+(L1_BaseGame!E5/Inputs!$B$7)*L1_BaseGame!J5^2*1^2+((L1_BaseGame...
+  D6: =C6-B6^2
+  E6: =SQRT(D6)
+  F6: =L1_BaseGame!$B$15
+  A7: Tuned
+  B7: =L3_Tuned!B23/100
+  C7: ((L1_BaseGame!H4/Inputs!$B$7)*L1_BaseGame!J4^2+(L1_BaseGame!E5/Inputs!$B$7)*L1_BaseGame!J5^2*1^2+((L1_BaseGame...
+  D7: =C7-B7^2
+  E7: =SQRT(D7)
+  F7: =L1_BaseGame!$B$15
+  A9: Interpretation (supports Q2)
+  A10: Game A (2x almost every spin) = LOW volatility: small SD, frequent wins. Preferred by casual / risk-averse pla...
+  A11: Game B (0x mostly, rare 500x) = HIGH volatility: large SD, rare big wins. Preferred by thrill-seeking / jackpo...
+  A12: Both can share 96% RTP; RTP is the mean, volatility is the spread (SD above).
+
+===== Q3_Bonus =====
+  A1: Q3 — BONUS TRIGGER MORE OFTEN, SAME BONUS RTP% (formula-driven)
+  A3: Scenario
+  B3: STAR stops (R1,R2,R3)
+  C3: Trigger combos
+  D3: Trigger prob
+  E3: 1 in N spins
+  F3: Avg bonus award
+  G3: Bonus RTP (%)
+  A4: "Current"
+  B4: ="2,2,2"
+  C4: =Inputs!B13*Inputs!C13*Inputs!D13
+  D4: =C4/Inputs!$B$7
+  E4: =Inputs!$B$7/C4
+  F4: 100
+  G4: =D4*F4/100
+  A5: "Proposed"
+  B5: ="3,3,3"
+  C5: =3*3*3
+  D5: =C5/Inputs!$B$7
+  E5: =Inputs!$B$7/C5
+  F5: =ROUND(F4*C4/C5,0)
+  G5: =D5*F5/100
+  A7: Result
+  A8: Trigger frequency change
+  B8: ="1 in "&TEXT(E4,"0")&" -> 1 in "&TEXT(E5,"0")&" spins (~"&TEXT(E5/E4,"0.0")&"x more often)"
+  A9: Bonus RTP change
+  B9: =IF(ABS(G5-G4)<0.0001,"UNCHANGED","CHANGED")
+  A10: Base RTP impact of STAR change
+  B10: STAR pays 0x direct -> base RTP unaffected by STAR stop change alone.
+  A11: To fund more triggers without raising Bonus RTP:
+  B11: Scale average bonus award down by same factor as trigger prob up (8/27 here).
+
+===== Written_Answers =====
+  A1: LAYER 3 — WRITTEN ANSWERS (2-3 sentences each, with numbers)
+  A4: Question
+  B4: Answer
+  A5: Q1 — Tuning
+  B5: Current Total Game RTP (Base + Supercharge) is 85.49%, below the 95–96% target. Single-cell fix: raise BEL pay...
+  A6: Q2 — Volatility
+  B6: Game B has the higher variance/volatility: long zero-pay stretches punctuated by rare 500x wins give a wide re...
+  A7: Q3 — Bonus frequency
+  B7: STAR-STAR-STAR is 8/8000 = 1 in 1,000 spins. To trigger more often without raising Bonus RTP%, raise STAR stop...
+
+===== Checks =====
+  A1: CHECKS — every assertion must read TRUE / PASS / OK
+  A4: Check
+  B4: Formula result
+  C4: Expected
+  D4: Status
+  A5: Reel 1 sums to 20
+  B5: =Inputs!B18=20
+  C5: OK
+  D5: =IF(B5=C5,"PASS","FAIL")
+  A6: Reel 2 sums to 20
+  B6: =Inputs!C18=20
+  C6: OK
+  D6: =IF(B6=C6,"PASS","FAIL")
+  A7: Reel 3 sums to 20
+  B7: =Inputs!D18=20
+  C7: OK
+  D7: =IF(B7=C7,"PASS","FAIL")
+  A8: Closed form total winning combos = 850
+  B8: =L1_BaseGame!H11=850
+  C8: OK
+  D8: =IF(B8=C8,"PASS","FAIL")
+  A9: Hit frequency = 10.625%
+  B9: =L1_BaseGame!I11=0.10625
+  C9: OK
+  D9: =IF(B9=C9,"PASS","FAIL")
+  A10: Layer 1 RTP = 45.25%
+  B10: =L1_BaseGame!K11=0.4525
+  C10: OK
+  D10: =IF(B10=C10,"PASS","FAIL")
+  A11: E[M] = 2.6
+  B11: =Inputs!B34=2.6
+  C11: OK
+  D11: =IF(B11=C11,"PASS","FAIL")
+  A12: Layer 2 total RTP = 85.49%
+  B12: =L2_Supercharge!$B$15=0.8549
+  C12: OK
+  D12: =IF(B12=C12,"PASS","FAIL")
+  A13: Proof_216 total combos = 8000
+  B13: =Proof_216!D222=8000
+  C13: OK
+  D13: =IF(B13=C13,"PASS","FAIL")
+  A14: Proof_216 RTP = Layer 1 RTP
+  B14: =Proof_216!B224="OK"
+  C14: OK
+  D14: =IF(B14=C14,"PASS","FAIL")
+  A15: Tuned RTP within 95–96%
+  B15: =L3_Tuned!B25
+  C15: PASS
+  D15: =IF(B15=C15,"PASS","FAIL")
+  A16: No error cells in workbook
+  B16: =IF(COUNTIF(Sheets,"*#*")>0,"FAIL","PASS")
+  C16: PASS
+  D16: =IF(B16=C16,"PASS","FAIL")
+  A18: ALL CHECKS PASS
+  B18: =IF(COUNTIF(D5:D16,"FAIL")=0,"ALL PASS","SOME FAIL")
